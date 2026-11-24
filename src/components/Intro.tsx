@@ -68,7 +68,7 @@ const Intro: React.FC = () => {
           </p>
           <p className="mt-3 text-[15px] font-medium text-accent md:text-base">{HERO_DATA.seeking}</p>
 
-          <div className="mt-6 flex items-center gap-5 border-y border-rule py-3.5 md:hidden">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-rule py-3.5 md:hidden">
             <dl className="flex items-start gap-5">
               {STATS.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse items-center text-center">
@@ -126,13 +126,18 @@ const Intro: React.FC = () => {
           />
 
           {/* Headline figures sit right under the photo so they're visible without scrolling */}
-          <dl className="mt-5 grid grid-cols-3 border-y border-rule">
-            {STATS.map((stat, i) => (
-              <div key={stat.label} className={`flex flex-col-reverse items-center justify-end py-4 text-center ${i > 0 ? 'border-l border-rule' : ''}`}>
+          {/* Four figures don't fit one row in 280px, so they go 2 × 2 */}
+          <dl className={`mt-5 grid border-y border-rule ${STATS.length === 4 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+            {STATS.map((stat, i) => {
+              const cols = STATS.length === 4 ? 2 : 3;
+              const edges = `${i % cols > 0 ? 'border-l' : ''} ${i >= cols ? 'border-t' : ''} border-rule`;
+              return (
+              <div key={stat.label} className={`flex flex-col-reverse items-center justify-end py-4 text-center ${edges}`}>
                 <dt className="mt-2 whitespace-pre-line text-xs leading-snug text-muted">{stat.label}</dt>
                 <dd className="font-serif text-4xl leading-none tracking-tight text-ink">{stat.value}</dd>
               </div>
-            ))}
+              );
+            })}
           </dl>
         </div>
       </div>

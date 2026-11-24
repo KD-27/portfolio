@@ -558,6 +558,25 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     tags: ['Multimodal Grasping', '6D Grasp Planning', 'Waste Sorting']
   },
   {
+    id: 'p1',
+    title: 'Design and Development of a Five-Bar Parallel-Leg Quadruped Robot for Inspection in Structured Human-Inaccessible Environments',
+    abstract: 'Quadruped robot platforms are attractive for inspection in human-inaccessible environments, but many focus on complex and dynamic locomotion with control rather than simple and reliable operation in structured environments. The aim of this study is to understand whether such a quadruped robot can be used as a practical inspection platform that can offer computationally efficient control and stable locomotion on flat terrains. To accomplish this goal, a 2.6 kg quadruped with five-bar parallel legs was designed, structurally verified by finite element analysis, and built from low-cost components (approximately US$600 in total). A closed-form, non-iterative inverse kinematics solution based on circle-circle intersection was implemented on the onboard computer. Ten foot trajectories were compared using an IMU-based stability score; the trajectories differed significantly (one-way ANOVA, p = 0.03), with Types 1, 3 and 8 forming the most stable group. Experimental testing showed that the robot could reach a linear velocity of about 20 cm/s and a rotational velocity of about 30°/s on flat ground, with joint targets computed in real time. The results indicate that the proposed parallel-leg quadruped is a feasible low-cost platform for inspection-oriented locomotion in structured, human-inaccessible spaces.',
+    image: `${import.meta.env.BASE_URL}research_papers/Quadruped_Robot.webp`,
+    link: '#',
+    publisher: 'International Journal of Intelligent Robotics and Applications (Springer Nature)',
+    venue: 'IJIRA',
+    authors: ['G. K. Dhananjaya', 'L. Wickramaarachchi', 'W. Silva', 'M. Dabare', 'I. Naotunna'],
+    contribution: 'First author: led the project, derived the inverse kinematics, wrote all the firmware and wrote the paper.',
+    date: 'Under Review',
+    summary: {
+      problem: 'Most quadrupeds target dynamic locomotion, not simple, reliable inspection in structured spaces.',
+      built: 'A 2.6 kg, ~US$600 quadruped with FEA-checked five-bar legs and a closed-form circle-intersection IK.',
+      result: 'Walks at ~20 cm/s, turns at ~30°/s, solves IK in real time; foot trajectories differ in stability (ANOVA p = 0.03).',
+      limitation: 'Open-loop servos and flat terrain only.'
+    },
+    tags: ['Five-bar parallel mechanism', 'Inverse kinematics', 'Quadruped robot', 'ROS2', 'Trajectory optimization']
+  },
+  {
     id: 'p2',
     title: 'Prediction of Coronary Artery Disease Using Artificial Neural Network',
     abstract: 'Machine learning techniques offer powerful tools for early prediction and diagnosis of Coronary Artery Disease (CAD), a major cause of global mortality, by analyzing complex medical data to recognize patterns that conventional methods might miss, potentially leading to timely interventions and reduced death rates. The objective of this study is to model an Artificial Neural Network for CAD diagnosis, achieving an accuracy of roughly 90%. The Synthetic Minority Over-sampling Technique was employed to address the problem of data imbalance. Leveraging the expertise of a cardiologist, we tuned the feature search to include key clinical characteristics only, such as basic demographics, clinical history, and diagnostic test results. This approach made the interpretations more feasible, and at the same time, improved the predictive efficiency of the model. Optimized tuning of the hyper parameters was done while designing the Artificial Neural Network and the use of dropout layers as an anti- over-fitting technique and batch normalization technique for stabilizing the training phase. To support the created model cross validation at a lower level named stratified k-fold cross validation was done. The model was accurate and reliable compared to conventional machine learning methods. Moreover, it was beneficial to combine clinical knowledge in qualitative feature reduction with the presented technical approach because it led to a more clinically pertinent and accurate model.',
