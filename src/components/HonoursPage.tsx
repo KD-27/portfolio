@@ -5,7 +5,7 @@ import BackLink from './BackLink';
 import Contact from './Contact';
 import HonourTile from './HonourTile';
 
-// Every award, featured ones first, on its own page (#honours)
+// Every award, featured ones first, on its own page (/honours/)
 const ALL = [...ACHIEVEMENTS.filter((a) => a.featured), ...ACHIEVEMENTS.filter((a) => !a.featured)];
 
 const HonoursPage: React.FC<{ onBack: () => void }> = ({ onBack }) => (

@@ -125,7 +125,7 @@ const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onSelectArticle, onBack
               {groups.map((g) => (
                 <a
                   key={g.id}
-                  href={`#thought-lab`}
+                  href={`#lab-${g.id}`}
                   onClick={(e) => {
                     e.preventDefault();
                     document.getElementById(`lab-${g.id}`)?.scrollIntoView({ behavior: 'smooth' });

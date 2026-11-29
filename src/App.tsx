@@ -9,6 +9,7 @@ import Honours from './components/Honours';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import { SECTION_ORDER, type HomeSection } from './audience';
+import { currentRoute, metaFor, pathFor, type PageView, type Route } from './utils/routes';
 
 const ThoughtLabPage = lazy(() => import('./components/ThoughtLabPage'));
 const ThoughtLabArticlePage = lazy(() => import('./components/ThoughtLabArticlePage'));
@@ -17,57 +18,38 @@ const ProjectPage = lazy(() => import('./components/ProjectPage'));
 
 const PageLoading: React.FC = () => <div className="min-h-[60vh]" />;
 
-type PageView = 'home' | 'thought-lab' | 'thought-lab-article' | 'honours' | 'project';
-
-// Parses '#thought-lab' / '#thought-lab/<articleId>' / '#projects/<slug>' / '#honours' out of the current URL so a
-// direct link (or a page refresh) lands back on the view it was copied from.
-const parseHash = (): { page: PageView; articleId: string | null } => {
-  const hash = window.location.hash.replace(/^#\/?/, '');
-  if (!hash) return { page: 'home', articleId: null };
-
-  const [section, rawArticleId] = hash.split('/');
-  if (section === 'honours') return { page: 'honours', articleId: null };
-  // The project page reuses articleId to carry the project's slug
-  if (section === 'projects' && rawArticleId) return { page: 'project', articleId: decodeURIComponent(rawArticleId) };
-  if (section === 'thought-lab') {
-    return rawArticleId
-      ? { page: 'thought-lab-article', articleId: decodeURIComponent(rawArticleId) }
-      : { page: 'thought-lab', articleId: null };
-  }
-  return { page: 'home', articleId: null };
-};
-
 const App: React.FC = () => {
-  const [currentPage, setCurrentPage] = useState<PageView>(() => parseHash().page);
-  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(() => parseHash().articleId);
+  const [initialRoute] = useState<Route>(currentRoute);
+  const [currentPage, setCurrentPage] = useState<PageView>(initialRoute.page);
+  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(initialRoute.id);
   // Section to scroll to once the home page has rendered (when navigating from a Thought Lab page)
   const pendingSection = useRef<string | null>(null);
 
   const navigateToThoughtLab = () => {
     setCurrentPage('thought-lab');
     setSelectedArticleId(null);
-    window.history.pushState(null, '', '#thought-lab');
+    window.history.pushState(null, '', pathFor({ page: 'thought-lab', id: null }));
     window.scrollTo(0, 0);
   };
 
   const navigateToHonours = () => {
     setCurrentPage('honours');
     setSelectedArticleId(null);
-    window.history.pushState(null, '', '#honours');
+    window.history.pushState(null, '', pathFor({ page: 'honours', id: null }));
     window.scrollTo(0, 0);
   };
 
   const navigateToArticle = (articleId: string) => {
     setSelectedArticleId(articleId);
     setCurrentPage('thought-lab-article');
-    window.history.pushState(null, '', `#thought-lab/${encodeURIComponent(articleId)}`);
+    window.history.pushState(null, '', pathFor({ page: 'thought-lab-article', id: articleId }));
     window.scrollTo(0, 0);
   };
 
   const navigateToProject = (slug: string) => {
     setSelectedArticleId(slug);
     setCurrentPage('project');
-    window.history.pushState(null, '', `#projects/${encodeURIComponent(slug)}`);
+    window.history.pushState(null, '', pathFor({ page: 'project', id: slug }));
     window.scrollTo(0, 0);
   };
 
@@ -75,7 +57,7 @@ const App: React.FC = () => {
     if (currentPage !== 'home') {
       setCurrentPage('home');
       setSelectedArticleId(null);
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
+      window.history.pushState(null, '', pathFor({ page: 'home', id: null }));
     }
     window.scrollTo(0, 0);
   };
@@ -98,14 +80,20 @@ const App: React.FC = () => {
   // Restore state from the URL on browser Back/Forward (rather than always bouncing home)
   useEffect(() => {
     const handlePopState = () => {
-      const { page, articleId } = parseHash();
+      const { page, id } = currentRoute();
       setCurrentPage(page);
-      setSelectedArticleId(articleId);
+      setSelectedArticleId(id);
       window.scrollTo(0, 0);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Keep the tab title in step with the page (the build writes the same title into each page's HTML)
+  useEffect(() => {
+    const meta = metaFor({ page: currentPage, id: selectedArticleId });
+    document.title = meta?.title ?? metaFor({ page: 'home', id: null })!.title;
+  }, [currentPage, selectedArticleId]);
 
   // Order comes from SECTION_ORDER: research-first on the PhD site, projects-first on the job site
   const homeSections: Record<HomeSection, React.ReactNode> = {
