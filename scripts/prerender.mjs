@@ -6,11 +6,16 @@
 //   node scripts/prerender.mjs            -> dist/            (main site)
 //   node scripts/prerender.mjs industry   -> dist/robotics/   (job site; its pages point
 //                                            search engines at the main site's copy)
+//
+// Link previews use a 1200×630 JPG from public/og/ (some sites, e.g. LinkedIn, skip WebP).
+// After adding a post or project, make the missing ones with:
+//   node scripts/prerender.mjs --previews | python scripts/make_previews.py
 import { createServer, loadEnv } from 'vite';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const listPreviews = process.argv.includes('--previews');
 const mode = process.argv[2] === 'industry' ? 'industry' : 'production';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, mode === 'industry' ? 'dist/robotics' : 'dist');
@@ -23,6 +28,18 @@ const server = await createServer({ root, mode, logLevel: 'error', server: { mid
 const { allRoutes, metaFor, pathFor } = await server.ssrLoadModule('/src/utils/routes.ts');
 const base = server.config.base;
 await server.close();
+
+/** public/og/<page>.jpg, the JPG copy of a page's cover used for link previews */
+const previewFile = (route) => `og/${route.page === 'project' ? 'project' : 'article'}-${route.id}.jpg`;
+
+if (listPreviews) {
+  // One line per page with a cover: where its preview goes and the image to make it from
+  for (const route of allRoutes()) {
+    const image = route.id && metaFor(route)?.image;
+    if (image) console.log(JSON.stringify({ out: join(root, 'public', previewFile(route)), src: join(root, 'public', decodeURIComponent(image.slice(base.length))) }));
+  }
+  process.exit(0);
+}
 
 const template = readFileSync(join(outDir, 'index.html'), 'utf8');
 
@@ -48,17 +65,21 @@ const pageHtml = (route, meta) => {
   html = setTag(html, /(<meta name="twitter:title" content=")[^"]*(")/, meta.title);
   html = setTag(html, /(<meta name="twitter:description" content=")[^"]*(")/, meta.description);
   if (meta.image) {
-    const image = absolute(meta.image, siteUrl);
+    const jpg = previewFile(route);
+    const hasJpg = existsSync(join(root, 'public', jpg));
+    if (!hasJpg) missingPreviews.push(jpg);
+    const image = absolute(hasJpg ? base + jpg : meta.image, siteUrl);
     html = setTag(html, /(<meta property="og:image" content=")[^"]*(")/, image);
     html = setTag(html, /(<meta name="twitter:image" content=")[^"]*(")/, image);
     html = setTag(html, /(<meta property="og:image:alt" content=")[^"]*(")/, meta.imageAlt ?? meta.title);
-    // The site card's size no longer applies to a cover image
-    html = html.replace(/\s*<meta property="og:image:(width|height)" content="\d+" \/>/g, '');
+    // Previews are made at the site card's 1200×630; a raw cover's size isn't known
+    if (!hasJpg) html = html.replace(/\s*<meta property="og:image:(width|height)" content="\d+" \/>/g, '');
   }
   return { pagePath, html };
 };
 
 const written = [];
+const missingPreviews = [];
 for (const route of allRoutes()) {
   if (route.page === 'home') continue; // index.html already is the home page
   const meta = metaFor(route);
@@ -81,4 +102,8 @@ if (mode === 'production') {
   );
 }
 
+if (missingPreviews.length && mode === 'production') {
+  console.warn(`prerender: no JPG preview for ${missingPreviews.join(', ')} (using the cover). Make them with:
+  node scripts/prerender.mjs --previews | python scripts/make_previews.py`);
+}
 console.log(`prerender (${mode}): ${written.length} pages + 404.html${mode === 'production' ? ' + sitemap.xml' : ''}`);
