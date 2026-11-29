@@ -169,6 +169,8 @@ export interface ThoughtLabArticle {
   subtitle: string;
   icon: string;
   coverImage: string;
+  /** A live site for the project, shown as a button on the card and the article page */
+  liveLink?: { href: string; label: string };
   introduction: string;
   contentBlocks: ContentBlock[];
   tags: string[];

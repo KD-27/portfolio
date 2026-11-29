@@ -1,7 +1,7 @@
 /**
  * Which version of the site this build is. The same content ships as two sites:
- *  - 'phd' (default)  → kd-27.github.io/portfolio/           research-first, for PhD applications
- *  - 'industry'       → kd-27.github.io/portfolio/robotics/  projects-first, for robotics/autonomy jobs
+ *  - 'phd' (default)  → kd27.dev/           research-first, for PhD applications
+ *  - 'industry'       → kd27.dev/robotics/  projects-first, for robotics/autonomy jobs
  * Set by `vite --mode industry` (see .env.industry). Copy that differs lives in constants.ts (HERO_DATA).
  */
 export const IS_INDUSTRY = import.meta.env.VITE_AUDIENCE === 'industry';
