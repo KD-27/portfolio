@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { THOUGHT_LAB_DATA } from '../constants';
 import type { ThoughtLabArticle } from '../types';
 import { CONTAINER } from '../utils/layout';
@@ -14,8 +14,8 @@ interface ThoughtLabPageProps {
 const ArticleCard: React.FC<{ article: ThoughtLabArticle; onClick: () => void }> = ({ article, onClick }) => {
   const isComingSoon = article.status === 'coming-soon';
 
-  return (
-    <button onClick={onClick} className="group text-left" aria-label={`Read ${article.title}`}>
+  const body = (
+    <>
       <div className="relative overflow-hidden rounded-sm bg-wash">
         <img
           src={article.coverImage}
@@ -36,10 +36,43 @@ const ArticleCard: React.FC<{ article: ThoughtLabArticle; onClick: () => void }>
         {article.title}
       </h3>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{article.subtitle}</p>
-      <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
-        Read
-        <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-      </span>
+    </>
+  );
+
+  const read = (
+    <span className="inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+      Read
+      <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+    </span>
+  );
+
+  // A card with a live site carries two actions, so the link can't sit inside the card's button
+  if (article.liveLink) {
+    return (
+      <div className="text-left">
+        <button onClick={onClick} className="group block w-full text-left" aria-label={`Read ${article.title}`}>
+          {body}
+        </button>
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <button onClick={onClick} className="group" aria-label={`Read ${article.title}`}>{read}</button>
+          <a
+            href={article.liveLink.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+          >
+            {article.liveLink.label}
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <button onClick={onClick} className="group text-left" aria-label={`Read ${article.title}`}>
+      {body}
+      <span className="mt-3 flex">{read}</span>
     </button>
   );
 };

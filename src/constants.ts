@@ -6,7 +6,7 @@
  * All site copy, project data, research papers, achievements, and Thought Lab
  * content live here rather than inside components. Assets referenced below are
  * served from the `public/` folder and must be prefixed with
- * `import.meta.env.BASE_URL` (the Vite base path, currently '/portfolio/') so
+ * `import.meta.env.BASE_URL` (the Vite base path, currently '/') so
  * links resolve correctly both in dev and on GitHub Pages.
  *
  * A `Project` entry's media lives in `gallery: string[]` (images and/or video
@@ -46,7 +46,7 @@ const PHD_HERO = {
   contactNote: 'Also open to research collaborations in robotics, automation and embedded systems.'
 };
 
-// The job-application build (kd-27.github.io/portfolio/robotics/) swaps in this copy; everything else is shared
+// The job-application build (kd27.dev/robotics/) swaps in this copy; everything else is shared
 const INDUSTRY_HERO: Partial<typeof PHD_HERO> = {
   tagline: "I build robots that map, plan and move, from mechanism to autonomy.",
   seeking: "Open to robotics and autonomy engineering roles: ROS 2, navigation, motion planning and control.",
@@ -1027,6 +1027,92 @@ export const THOUGHT_LAB_DATA: ThoughtLabData = {
             'LinkedIn Post: https://www.linkedin.com/feed/update/urn:li:activity:7442531996205109250/'
           ]
         },
+      ]
+    },
+
+    // =====================================================================
+    // Omi - Sri Lankan card game in 3D in the browser (omi.kd27.dev)
+    // =====================================================================
+    {
+      id: 'omi',
+      title: 'Omi',
+      subtitle: "Building Sri Lanka's favourite card game, in 3D, in your browser",
+      icon: 'Gamepad2',
+      category: 'project',
+      coverImage: `${import.meta.env.BASE_URL}thought_lab/omi/cover.webp`,
+      liveLink: { href: 'https://omi.kd27.dev', label: 'Play Omi' },
+      introduction: "Omi (ඕමි) is the card game every Sri Lankan has played at some point: at home, in the office break room, on a long bus trip. Four players, two teams, 32 cards, eight tricks a hand, and a lot of shouting when someone goes for කපෝති. There are a few Omi apps, but I wanted something that feels like sitting at a real table. It should open from a WhatsApp link and let you grab three friends for a quick game, the way .io games do.",
+      tags: ['Game', 'Three.js', 'Cloudflare', 'Multiplayer', 'Monte Carlo bots'],
+      status: 'published',
+      publishedDate: 'November 2026',
+      readTime: '5 min read',
+      contentBlocks: [
+        { type: 'callout', variant: 'tip', content: "Play it here, free, with no download and no sign-up: https://omi.kd27.dev" },
+        { type: 'text', content: 'So I built it, pair-programming with an AI assistant (Claude). This post covers what it does and how it works under the hood.' },
+
+        { type: 'heading', content: 'What you can do', level: 2 },
+        { type: 'list', items: [
+          'Play against bots: you and Gayashan against Dilusha and Dhanushka. Pick a game length from 5 to 10 කැටකොළ, so a quick 5 fits in a lunch break.',
+          'Play with friends: create a table, share the link on WhatsApp, and start. Bots take the empty seats. The host can move people between teams or mix the teams.',
+          'The real rules, including the regional ones: trump calling from the first 4 cards, calling the 5th–8th card blind, කපෝති, Half Court and Full Court (with the 2-card exchange), සෙපොරු and රෙපොරු draws, folding a weak hand, automatic folds, and යටින් අදිනවා (Yatin adinawa) when cutting.',
+          'Physical-feeling cards: riffle, Hindu, pile and wash shuffles; cutting by tapping the pack where you want to cut; dealing four at a time; කැටකොළ money cards that flip over as you win them.',
+          "A suggestions box, because Omi rules change from town to town. Players can tell me how they play, and I'll use that to decide which rule options to add."
+        ] },
+
+        { type: 'heading', content: "How it's built", level: 2 },
+        { type: 'heading', content: 'The table: Three.js', level: 3 },
+        { type: 'text', content: "The table, cards and animations are plain JavaScript with Three.js. There's no game engine and no build step. Each card is a small 3D object with a tween system on top, which handles flips, fans, the cut lift, the trump \"cut\" slam and the kapothi celebration. The interface (scoreboards, prompts, the move clock) sits on top as ordinary HTML, so it stays sharp and accessible on phones." },
+
+        { type: 'heading', content: 'The bots: they play fair', level: 3 },
+        { type: 'text', content: "I wanted bots that play well without cheating, so they never see anyone else's cards, their partner's included. Each bot uses Perfect Information Monte Carlo (PIMC):" },
+        { type: 'list', ordered: true, items: [
+          'It keeps track of what it legally knows: its own hand, every card played, which suits each player has run out of, and any cards shown face up (the යටින් අදිනවා cards, or a blind trump card).',
+          'It deals the unseen cards to the other players at random, about 70 times, but only in ways that fit what it knows.',
+          'For each card it could play, it plays the rest of the hand out quickly on each of those imagined deals.',
+          'It plays the card with the best average result, measured in කැටකොළ won or lost, not just tricks.'
+        ] },
+        { type: 'text', content: 'The same idea drives trump calls and the Half Court, Full Court and කපෝති decisions. A decision takes about 15 ms. To tune the bots, I ran thousands of bot-against-bot hands and kept only the changes that actually helped.' },
+
+        { type: 'heading', content: 'Multiplayer: the server runs the game', level: 3 },
+        { type: 'text', content: "For online tables I didn't want a design where one player's browser runs the game, because that player could peek at everyone's cards. Instead, every table is a Cloudflare Durable Object, a small stateful server that:" },
+        { type: 'list', items: [
+          'shuffles, deals, checks every move and runs the bots for empty seats;',
+          'sends each player only what that player is allowed to see, so the other hands never reach your phone;',
+          'runs exactly the same rules-and-bots code as the single-player game.'
+        ] },
+        { type: 'text', content: "The browser just turns the server's events into the same 3D animations. Some details that made it feel solid:" },
+        { type: 'list', items: [
+          'Everyone sees themselves at the bottom: seats are rotated on each device.',
+          'A 30-second move clock is shown to everyone. If time runs out, a bot makes that one move.',
+          'Disconnects get a 30-second grace period. If you reload or switch apps, you rejoin and the table catches up instantly, by replaying the game so far with the animations skipped.',
+          "Emoji reactions only, no chat, so partners can't signal their cards."
+        ] },
+
+        { type: 'heading', content: 'Hosting: almost free', level: 3 },
+        { type: 'list', items: [
+          'Game website: Cloudflare Pages (free)',
+          'Online tables: Cloudflare Workers + Durable Objects (free, plenty for a few hundred players a day)',
+          'Suggestions box: Supabase, insert-only (free)',
+          'Visitor stats: Cloudflare Web Analytics, no cookies (free)',
+          'Domain: kd27.dev (about $8 for the first year)'
+        ] },
+        { type: 'text', content: 'Every push to GitHub redeploys both the website and the table server automatically.' },
+
+        { type: 'heading', content: 'Things I learned', level: 2 },
+        { type: 'list', items: [
+          'Card games are mostly about hidden information. Fair bots and a cheat-proof server both come down to the same question: who is allowed to know what, and when.',
+          "\"Feel\" is in the small things: tapping the pack exactly where you want to cut, the trump suit animating out of the ඕමි emblem, a clock draining next to your friend's name.",
+          'Real rules are regional. The suggestions box is part of the plan: the community will decide which variants to add.'
+        ] },
+
+        { type: 'heading', content: "What's next", level: 2 },
+        { type: 'list', items: [
+          'Collect suggestions from the first players, then add the most requested rule variants.',
+          'Public quick-match, once enough people are playing at the same time.',
+          'More games on kd27.dev.'
+        ] },
+        { type: 'text', content: 'If you play Omi differently where you live, or find a bug, use the 💬 Suggestion button in the game. I read every one.' },
+        { type: 'callout', variant: 'tip', content: 'Play Omi: https://omi.kd27.dev' }
       ]
     },
 

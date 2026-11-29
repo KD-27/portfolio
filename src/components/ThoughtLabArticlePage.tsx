@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  ArrowLeft, ArrowRight, Check, Link2, X,
+  ArrowLeft, ArrowRight, ArrowUpRight, Check, Link2, X,
   Construction, Info, AlertCircle, Lightbulb,
   Download, BarChart3, Crosshair, BookOpen, PenLine, Mic, Clapperboard, Package,
   Monitor, Smartphone, Image as ImageIcon, FileText, CornerDownRight, Workflow,
@@ -195,7 +195,7 @@ const CalloutBlock: React.FC<{ content: string; variant?: 'info' | 'warning' | '
   return (
     <div className={`my-8 flex items-start gap-3 rounded-sm border p-4 ${style.box}`}>
       {style.icon}
-      <p className="text-[15px] leading-relaxed text-ink/85">{content}</p>
+      <p className="text-[15px] leading-relaxed text-ink/85">{linkify(content)}</p>
     </div>
   );
 };
@@ -554,14 +554,27 @@ const ThoughtLabArticlePage: React.FC<ThoughtLabArticlePageProps> = ({
               <span>
                 {[article.publishedDate, article.readTime].filter(Boolean).join(' · ')}
               </span>
-              <button
-                onClick={handleCopyLink}
-                aria-label={copied ? 'Link copied' : 'Copy article link'}
-                className={`inline-flex items-center gap-1.5 transition-colors ${copied ? 'text-ok' : 'hover:text-ink'}`}
-              >
-                {copied ? <Check size={15} /> : <Link2 size={15} />}
-                <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
-              </button>
+              <div className="flex items-center gap-5">
+                {article.liveLink && (
+                  <a
+                    href={article.liveLink.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 font-medium text-paper transition-colors hover:bg-accent"
+                  >
+                    {article.liveLink.label}
+                    <ArrowUpRight size={15} />
+                  </a>
+                )}
+                <button
+                  onClick={handleCopyLink}
+                  aria-label={copied ? 'Link copied' : 'Copy article link'}
+                  className={`inline-flex items-center gap-1.5 transition-colors ${copied ? 'text-ok' : 'hover:text-ink'}`}
+                >
+                  {copied ? <Check size={15} /> : <Link2 size={15} />}
+                  <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+                </button>
+              </div>
             </div>
           </header>
 

@@ -1,6 +1,6 @@
 # Portfolio — Kaveesha Dhananjaya
 
-A single-page portfolio site for a Mechatronics/Robotics engineer, built with React 19, TypeScript, and Vite, deployed to GitHub Pages at [kd-27.github.io/portfolio](https://kd-27.github.io/portfolio/).
+A single-page portfolio site for a Mechatronics/Robotics engineer, built with React 19, TypeScript, and Vite, deployed to GitHub Pages at [kd27.dev](https://kd27.dev/).
 
 The homepage is a stack of sections (Hero, Projects, Research, Journey, Skills, Achievements, About, Contact) plus a **Thought Lab** sub-section split into written **Perspectives**, hardware **Built by Hand** write-ups, and **Built with AI** projects, each with its own detail page.
 
