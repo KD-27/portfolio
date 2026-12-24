@@ -1,60 +1,56 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { PROJECTS } from '../constants';
-import type { Project } from '../types';
-import { isVideo } from '../utils/media';
-import MediaThumb from './MediaThumb';
+import { PROJECTS, SELECTED_WORK } from '../constants';
+import type { Route } from '../utils/routes';
+import PageLink from './PageLink';
 import Section from './Section';
 
-interface ProjectsProps {
-  onOpenProject: (slug: string) => void;
-}
+// University projects that aren't featured still get a line each
+const MORE = PROJECTS.filter((p) => !SELECTED_WORK.some((w) => w.route.page === 'project' && w.route.id === p.slug));
 
-// Card cover: prefer the first still image, since video frames don't always render as thumbnails
-const coverFor = (project: Project) =>
-  project.gallery?.find((m) => !isVideo(m)) ?? project.gallery?.[0];
+const Projects: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
+  <Section id="projects" title="Selected work">
+    <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+      {SELECTED_WORK.map((work) => (
+        <li key={work.title}>
+          <PageLink route={work.route} onOpen={onOpen} className="group block">
+            <div className="overflow-hidden rounded-sm border border-rule bg-wash">
+              <img
+                src={work.image}
+                alt=""
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </div>
+            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
+              <span className={work.status === 'Simulated' ? 'text-warn' : 'text-ok'}>{work.status}</span> · {work.year}
+            </p>
+            <h3 className="mt-1 font-serif text-xl leading-snug text-ink transition-colors group-hover:text-accent">{work.title}</h3>
+            <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{work.description}</p>
+            <p className="mt-1.5 text-sm text-ink">{work.part}</p>
+          </PageLink>
+        </li>
+      ))}
+    </ul>
 
-// Every project as a wide card: image on the left, text on the right; each opens its own page
-const Projects: React.FC<ProjectsProps> = ({ onOpenProject }) => (
-  <Section id="projects" label="Projects" title="University projects">
-    <div className="grid gap-6 lg:gap-8">
-      {PROJECTS.map((project, index) => {
-        const cover = coverFor(project);
-        return (
-          <button
-            key={project.id}
-            onClick={() => onOpenProject(project.slug)}
-            className="group grid w-full overflow-hidden rounded-lg border border-rule bg-bar text-left transition-all duration-300 hover:border-faint/50 hover:shadow-lg hover:shadow-black/5 md:grid-cols-[1.25fr_1fr]"
-            aria-label={`Open project: ${project.title}`}
-          >
-            <div className="overflow-hidden bg-wash">
-              {cover ? (
-                <MediaThumb
-                  src={cover}
-                  alt={project.title}
-                  className="aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.02] md:aspect-auto md:h-full"
-                />
-              ) : (
-                <div className="aspect-[16/10] w-full md:aspect-auto md:h-full" />
-              )}
-            </div>
-            <div className="flex flex-col p-6 md:p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-                {String(index + 1).padStart(2, '0')} · {project.tags.slice(0, 3).join(' · ')}
-              </p>
-              <h3 className="mt-2 font-serif text-3xl leading-tight tracking-tight text-ink group-hover:text-accent transition-colors">
-                {project.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.description}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-ink group-hover:text-accent transition-colors">
-                Read case study
-                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </div>
-          </button>
-        );
-      })}
-    </div>
+    {MORE.length > 0 && (
+      <>
+        <h3 className="mt-12 text-sm font-medium text-ink">More projects</h3>
+        <ul className="mt-3 divide-y divide-rule border-y border-rule">
+          {MORE.map((project) => (
+            <li key={project.id}>
+              <PageLink
+                route={{ page: 'project', id: project.slug }}
+                onOpen={onOpen}
+                className="group block py-3 text-sm leading-relaxed text-muted"
+              >
+                <span className="font-medium text-ink transition-colors group-hover:text-accent">{project.title}.</span>{' '}
+                {project.description}
+              </PageLink>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
   </Section>
 );
 

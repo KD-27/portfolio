@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import Header from './components/Header';
 import Intro from './components/Intro';
+import News from './components/News';
 import Research from './components/Research';
 import Projects from './components/Projects';
 import Writing from './components/Writing';
@@ -32,10 +33,11 @@ const App: React.FC = () => {
     window.scrollTo(0, 0);
   };
 
-  const navigateToHonours = () => {
-    setCurrentPage('honours');
-    setSelectedArticleId(null);
-    window.history.pushState(null, '', pathFor({ page: 'honours', id: null }));
+  // Links on the home page can lead to any page
+  const openRoute = (route: Route) => {
+    setCurrentPage(route.page);
+    setSelectedArticleId(route.id);
+    window.history.pushState(null, '', pathFor(route));
     window.scrollTo(0, 0);
   };
 
@@ -98,10 +100,10 @@ const App: React.FC = () => {
   // Order comes from SECTION_ORDER: research-first on the PhD site, projects-first on the job site
   const homeSections: Record<HomeSection, React.ReactNode> = {
     research: <Research />,
-    projects: <Projects onOpenProject={navigateToProject} />,
-    writing: <Writing onOpenLab={navigateToThoughtLab} />,
+    projects: <Projects onOpen={openRoute} />,
+    writing: <Writing onOpen={openRoute} />,
     experience: <Experience />,
-    honours: <Honours onOpenAll={navigateToHonours} />,
+    honours: <Honours onOpen={openRoute} />,
     skills: <Skills />,
   };
 
@@ -128,7 +130,8 @@ const App: React.FC = () => {
         return (
           <>
             <main>
-              <Intro />
+              <Intro onOpen={openRoute} />
+              <News onOpen={openRoute} />
               {SECTION_ORDER.map((id) => <React.Fragment key={id}>{homeSections[id]}</React.Fragment>)}
             </main>
             <Contact />

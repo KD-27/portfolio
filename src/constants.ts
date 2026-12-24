@@ -16,7 +16,7 @@
  * Changes here only go live after running `npm run deploy`.
  */
 
-import type { Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
+import type { NewsItem, SelectedWork, Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
 import { IS_INDUSTRY } from './audience';
 
 // =========================================
@@ -32,16 +32,15 @@ export const SOCIAL_LINKS = {
 
 const PHD_HERO = {
   name: "Kaveesha Dhananjaya",
-  title: "Mechatronics Engineer",
   role: "Senior Robotics Engineer",
   affiliation: "Hype Insight Global",
-  interests: ['Motion planning', 'Model predictive control', 'Perception-aware navigation', 'State estimation & SLAM', 'Multi-robot coordination'],
   tagline: "I design, build and control robots, from mechanism to autonomy.",
-  /** The PhD ask, shown under the tagline and in the contact footer */
-  seeking: "Seeking a fully funded PhD in robotics, starting January 2027, building on experience in mechanical design, control and autonomous systems.",
-  intro: "Bridging the gap between mechanical design, electronics, and intelligent software. I turn complex problems into moving solutions.",
-  /** Heading above the `interests` chips in the intro */
-  interestsLabel: 'Research interests',
+  /** Who I am: the first paragraph on the page, so keep it to a few lines */
+  about: "My background is mechatronics. I've built a walking quadruped, a rover that maps and navigates by itself, and a path planner released as a ROS 2 Nav2 plugin. At Hype Insight Global I work on embodied AI for ground robots and drones.",
+  /** Where I'm heading: research interests on the PhD site, working skills on the job site */
+  focus: "I want to work on model predictive control and motion planning for robots that move through, and physically interact with, unstructured environments, with perception and state estimation in the loop.",
+  /** The ask, shown at the end of the intro and in the contact footer */
+  seeking: "Seeking a fully funded PhD in robotics.",
   /** Line under the big `seeking` heading in the contact footer */
   contactNote: 'Also open to research collaborations in robotics, automation and embedded systems.'
 };
@@ -49,20 +48,72 @@ const PHD_HERO = {
 // The job-application build (kd27.dev/robotics/) swaps in this copy; everything else is shared
 const INDUSTRY_HERO: Partial<typeof PHD_HERO> = {
   tagline: "I build robots that map, plan and move, from mechanism to autonomy.",
-  seeking: "Open to robotics and autonomy engineering roles: ROS 2, navigation, motion planning and control.",
-  interestsLabel: 'What I work with',
-  interests: ['ROS 2 & Nav2', 'LiDAR SLAM & navigation', 'Motion planning', 'Kinematics & control', 'C++ & Python', 'micro-ROS & embedded', 'Gazebo simulation'],
+  focus: "I work with ROS 2 and Nav2, LiDAR SLAM, motion planning, kinematics and control, in C++ and Python, down to micro-ROS and embedded firmware.",
+  seeking: "Open to robotics and autonomy engineering roles.",
   contactNote: "I'm happy to talk about full-time robotics roles, from hardware bring-up to autonomy software."
 };
 
 export const HERO_DATA = IS_INDUSTRY ? { ...PHD_HERO, ...INDUSTRY_HERO } : PHD_HERO;
 
-export const ABOUT_DATA = {
-  photo: `${import.meta.env.BASE_URL}my_pic.webp`,
-  bio: `I work across mechanical design, fabrication, control and autonomy. I've built a quadruped with five-bar parallel legs and a ROS2/MicroROS control stack, for which I developed the kinematic model and inverse kinematics. I've also built a six-wheeled rover that maps and navigates with LiDAR SLAM, and designed the Lazy Coulomb Planner, a physics-inspired path planner I released as a ROS 2 Nav2 plugin.
+export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
-I graduated with First Class Honours in Mechatronics Engineering (CGPA 3.91) and now work on embodied AI for ground robots and drones at Hype Insight Global. My work spans the whole stack, from mechanism design and electronics to firmware and ROS nodes.`
-};
+const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
+
+// Short dated list under the intro, newest first. Keep about four; drop the oldest when adding one.
+export const NEWS: NewsItem[] = [
+  { date: 'Dec 2026', text: 'FusionGrasp is published in the ACRA 2026 proceedings.', href: FUSIONGRASP_PDF },
+  { date: 'Dec 2026', text: 'Released DIY Drone, an open-source indoor drone design tested in simulation.', route: { page: 'thought-lab-article', id: 'diy-drone' } },
+  { date: 'Nov 2026', text: 'Our quadruped paper is under review at the International Journal of Intelligent Robotics and Applications.' },
+  { date: 'Mar 2026', text: 'Released the Lazy Coulomb Planner as a ROS 2 Nav2 plugin.', route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' } },
+];
+
+/*
+ * The four pieces of work featured on the home page, strongest first. `status` says plainly what
+ * state each one is in (Built / Released / Simulated). `clip` puts a short silent loop on the first
+ * screen (public/home/<clip>.mp4 and .webp, 720 x 450). University projects not listed here appear
+ * under "More projects" by themselves.
+ */
+export const SELECTED_WORK: SelectedWork[] = [
+  {
+    route: { page: 'project', id: 'elissa' },
+    title: 'Elissa 1.0 quadruped',
+    status: 'Built',
+    year: '2025',
+    description: 'An inspection robot with five-bar parallel legs. It walks at 20 cm/s and solves its inverse kinematics in closed form, in real time.',
+    part: 'I led a team of three and did the kinematics, control, communication and both PCBs.',
+    image: `${import.meta.env.BASE_URL}projects/ID1/Elissa.webp`,
+    clip: { file: 'elissa', caption: 'Elissa, a quadruped I led' },
+  },
+  {
+    route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' },
+    title: 'Lazy Coulomb Planner',
+    status: 'Released',
+    year: '2026',
+    description: 'A path planner that starts from the straight line to the goal and corrects it only where it hits an obstacle. Open-source ROS 2 Nav2 plugin in C++.',
+    part: 'Solo project, tested on a 1.8 m-tall mobile robot.',
+    image: `${import.meta.env.BASE_URL}home/lcp.svg`,
+  },
+  {
+    route: { page: 'thought-lab-article', id: 'diy-drone' },
+    title: 'DIY Drone',
+    status: 'Simulated',
+    year: '2026',
+    description: 'An indoor drone designed from scratch. In simulation it maps a room it has never seen, finds a marker and flies home, without GPS.',
+    part: 'Solo project, built with AI. Not yet built or flown.',
+    image: `${import.meta.env.BASE_URL}thought_lab/diy_drone/cover.webp`,
+    clip: { file: 'drone', caption: 'DIY Drone exploring, in simulation' },
+  },
+  {
+    route: { page: 'project', id: 'mars-rover' },
+    title: 'Mars rover-inspired robot',
+    status: 'Built',
+    year: '2023',
+    description: 'A six-wheeled robot that maps a room with LiDAR SLAM, plans a path and drives itself to the goal.',
+    part: 'Four-person university project.',
+    image: `${import.meta.env.BASE_URL}projects/ID2/rover_photo.webp`,
+    clip: { file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
+  },
+];
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
@@ -544,12 +595,12 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     title: 'FusionGrasp: A Modular Framework for Integrating Heterogeneous 6D Grasp Planners for Multimodal Cluttered Sorting',
     abstract: 'Cluttered waste sorting involves an open-ended mix of heterogeneous contaminants with diverse physical properties, requiring complementary grasping capabilities. Multimodal grasping addresses this diversity by integrating complementary grasping modalities; however, independently trained grasp planners produce confidence scores with different numerical scales and grasp-quality representations, making direct cross-modal comparison unreliable. This paper presents FusionGrasp, a modular framework for integrating independently trained 6D grasp planners for multimodal cluttered sorting without retraining or labelled grasp outcomes. A post-training quantile-based confidence harmonisation layer is introduced to compare grasp candidates according to their relative standing within planner-specific confidence distributions while preserving their original rankings. Real-world 6D grasping experiments achieved an overall grasp success rate of 74.53%, exceeding both constituent single-modality baselines and demonstrating the effectiveness of FusionGrasp for integrating complementary grasping modalities in cluttered waste sorting.',
     image: `${import.meta.env.BASE_URL}research_papers/FusionGrasp_paper.webp`,
-    link: '#',
+    link: FUSIONGRASP_PDF,
     publisher: 'Australasian Conference on Robotics and Automation (ACRA)',
     venue: 'ACRA',
-    authors: ['M. Thilakarathna', 'G. K. Dhananjaya', 'A. Wijesinghe', 'M. Vaszilijevics', 'E. Hood', 'D. Herath'],
+    authors: ['M. Thilakarathna', 'G. K. Dhananjaya', 'A. Wijesinghe', 'M. Vasziljevics', 'E. Hood', 'D. Herath'],
     contribution: 'Second author: wrote the paper.',
-    date: 'Accepted',
+    date: '2026',
     summary: {
       problem: 'Grasp planners trained on different sensing modalities score grasps on scales that cannot be compared.',
       built: 'A quantile-based harmonisation layer that fuses 6D grasp planners without retraining or labelled data.',
@@ -653,13 +704,14 @@ export const SKILLS: SkillCategory[] = [
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    title: 'BSc (Hons) Mechatronics Engineering',
+    title: 'BSc (Hons) Mechatronics Engineering | KDU',
+    highlight: true,
     year: 'Aug 2021 – Jul 2025',
     description: 'Graduated from General Sir John Kotelawala Defence University with First Class Honours (CGPA 3.91), and received the award for Best Academic Performance in Mechatronics Engineering.',
     image: ''
   },
   {
-    title: 'Autonomation Engineer | Intern',
+    title: 'Autonomation Engineer (Intern) | MAS Intimates',
     year: 'Oct 2023 – Mar 2024',
     description: 'Developed self-driven sewing machines and designed autonomous pipeline systems at Autonomation Lab, MAS Intimates, Ratmalana.',
     image: ''
@@ -677,13 +729,14 @@ export const PROCESS_STEPS: ProcessStep[] = [
     image: ''
   },
   {
-    title: 'Product Development Engineer',
+    title: 'Product Development Engineer | MAS Intimates',
     year: 'Apr 2025 – Aug 2025',
     description: 'Fabricated and developed mechanical systems to improve process efficiency, and researched new technologies for product development at Innovation, MAS Intimates, Biyagama.',
     image: ''
   },
   {
-    title: 'Senior Robotics Engineer',
+    title: 'Senior Robotics Engineer | Hype Insight Global',
+    highlight: true,
     year: 'Sep 2025 –',
     description: "Part of a cross-functional team building embodied AI at Hype Insight Global. Our stack runs on a four-wheel ground robot, already built and deployed at events in Sri Lanka, and on a drone now in fabrication. I've also built several IoT products.",
     image: ''

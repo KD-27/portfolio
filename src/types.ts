@@ -1,3 +1,28 @@
+import type { Route } from './utils/routes';
+
+/** One line in the dated list under the intro; links to a page on this site or elsewhere */
+export interface NewsItem {
+  date: string;
+  text: string;
+  route?: Route;
+  href?: string;
+}
+
+/** A featured piece of work on the home page, whichever part of the site its write-up lives in */
+export interface SelectedWork {
+  route: Route;
+  title: string;
+  /** What state it is really in */
+  status: 'Built' | 'Released' | 'Simulated';
+  year: string;
+  description: string;
+  /** What I did, or how it was made */
+  part: string;
+  image: string;
+  /** Silent loop on the first screen: public/home/<file>.mp4 with <file>.webp as its still */
+  clip?: { file: string; caption: string };
+}
+
 export interface Project {
   id: string;
   /** Used in the page link: #projects/<slug> */
@@ -30,6 +55,8 @@ export interface ProcessStep {
   description: string;
   year: string;
   image: string;
+  /** Description always shown on the home page; the others open with "Show details" */
+  highlight?: boolean;
 }
 
 export interface ResearchPaper {

@@ -149,7 +149,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ slug, onBack, onSelectProject
               className="group mb-10 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors"
             >
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" />
-              University projects
+              Projects
             </button>
 
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">

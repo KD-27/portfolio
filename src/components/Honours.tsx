@@ -1,38 +1,32 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { ACHIEVEMENTS } from '../constants';
-import HonourTile from './HonourTile';
+import type { Route } from '../utils/routes';
+import PageLink from './PageLink';
 import Section from './Section';
 
-interface HonoursProps {
-  onOpenAll: () => void;
-}
-
-// The home page shows the featured awards; the full list has its own page
+// The home page names the featured awards; photos and the full list have their own page
 const FEATURED = ACHIEVEMENTS.filter((item) => item.featured);
 
-const Honours: React.FC<HonoursProps> = ({ onOpenAll }) => (
+const Honours: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
   <Section
     id="honours"
-    label="Honours"
-    title="Honours & achievements"
+    title="Honours"
     action={
-      FEATURED.length < ACHIEVEMENTS.length && (
-        <button
-          type="button"
-          onClick={onOpenAll}
-          className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-accent transition-colors"
-        >
-          See all {ACHIEVEMENTS.length}
-          <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-        </button>
-      )
+      <PageLink route={{ page: 'honours', id: null }} onOpen={onOpen} className="underline decoration-rule underline-offset-4 hover:text-accent">
+        See all {ACHIEVEMENTS.length}, with photos
+      </PageLink>
     }
   >
-    <ul className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3">
-      {FEATURED.map((item) => (
-        <HonourTile key={item.id} item={item} />
-      ))}
+    <ul className="grid gap-x-8 gap-y-2.5 text-[15px] leading-snug sm:grid-cols-2">
+      {FEATURED.map((item) => {
+        const [name, distinction] = item.title.split('|').map((part) => part.trim());
+        return (
+          <li key={item.id} className="text-ink">
+            {name}
+            {distinction && <span className="text-muted">, {distinction}</span>}
+          </li>
+        );
+      })}
     </ul>
   </Section>
 );

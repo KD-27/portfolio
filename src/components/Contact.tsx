@@ -5,17 +5,18 @@ import { CONTAINER } from '../utils/layout';
 import CopyEmail from './CopyEmail';
 
 const LINKS = [
+  { label: 'Google Scholar', href: SOCIAL_LINKS.scholar },
   { label: 'GitHub', href: SOCIAL_LINKS.github },
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
 ];
 
 const Contact: React.FC = () => (
   <footer id="contact" className="border-t border-rule bg-wash">
-    <div className={`${CONTAINER} py-16 md:py-24`}>
-      <div className="grid gap-6 md:grid-cols-[160px_1fr] md:gap-12">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">Contact</p>
+    <div className={`${CONTAINER} py-12 md:py-16`}>
+      <div className="grid gap-6 md:grid-cols-[180px_1fr] md:gap-12">
+        <p className="font-serif text-2xl leading-tight tracking-tight text-ink">Contact</p>
         <div>
-          <h2 className="max-w-2xl font-serif text-3xl leading-tight tracking-tight text-ink md:text-5xl">
+          <h2 className="max-w-2xl font-serif text-3xl leading-tight tracking-tight text-ink md:text-4xl">
             {HERO_DATA.seeking}
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
@@ -41,7 +42,7 @@ const Contact: React.FC = () => (
         </div>
       </div>
 
-      <div className="mt-20 flex flex-col justify-between gap-2 border-t border-rule pt-6 text-xs text-faint sm:flex-row">
+      <div className="mt-14 flex flex-col justify-between gap-2 border-t border-rule pt-6 text-xs text-faint sm:flex-row">
         <p>© {new Date().getFullYear()} {HERO_DATA.name}</p>
         <p>Built with React & Tailwind CSS</p>
       </div>
