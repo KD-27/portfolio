@@ -25,7 +25,7 @@ const mainUrl = loadEnv('production', root).VITE_SITE_URL; // where search engin
 
 // Load the site's own route and content code with this build's env (BASE_URL, audience)
 const server = await createServer({ root, mode, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
-const { allRoutes, metaFor, pathFor } = await server.ssrLoadModule('/src/utils/routes.ts');
+const { allRoutes, metaFor, pathFor, RENAMED_ARTICLES } = await server.ssrLoadModule('/src/utils/routes.ts');
 const base = server.config.base;
 await server.close();
 
@@ -89,6 +89,15 @@ for (const route of allRoutes()) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
   written.push(pagePath);
+
+  // Links shared before an article was renamed get the same page, whose canonical link and
+  // preview tags point at the new address
+  for (const [oldId, newId] of Object.entries(RENAMED_ARTICLES)) {
+    if (route.page !== 'thought-lab-article' || route.id !== newId) continue;
+    const oldFile = join(outDir, 'thought-lab', oldId, 'index.html');
+    mkdirSync(dirname(oldFile), { recursive: true });
+    writeFileSync(oldFile, html);
+  }
 }
 
 // GitHub Pages serves 404.html for any unknown path: load the app so it can show its own fallback

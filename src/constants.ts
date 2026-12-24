@@ -1031,88 +1031,332 @@ export const THOUGHT_LAB_DATA: ThoughtLabData = {
     },
 
     // =====================================================================
-    // Omi - Sri Lankan card game in 3D in the browser (omi.kd27.dev)
+    // Table Tennis Bots - simulated robots that pass, swap and play squash
     // =====================================================================
     {
-      id: 'omi',
-      title: 'Omi',
-      subtitle: "Building Sri Lanka's favourite card game, in 3D, in your browser",
-      icon: 'Gamepad2',
+      id: 'table-tennis-bots',
+      title: 'Table Tennis Bots',
+      subtitle: 'Simulated robots that pass a ball through the air, survive your attacks, and play squash against each other',
+      icon: 'Bot',
       category: 'project',
-      coverImage: `${import.meta.env.BASE_URL}thought_lab/omi/cover.webp`,
-      liveLink: { href: 'https://omi.kd27.dev', label: 'Play Omi' },
-      introduction: "Omi (ඕමි) is the card game every Sri Lankan has played at some point: at home, in the office break room, on a long bus trip. Four players, two teams, 32 cards, eight tricks a hand, and a lot of shouting when someone goes for කපෝති. There are a few Omi apps, but I wanted something that feels like sitting at a real table. It should open from a WhatsApp link and let you grab three friends for a quick game, the way .io games do.",
-      tags: ['Game', 'Three.js', 'Cloudflare', 'Multiplayer', 'Monte Carlo bots'],
+      coverImage: `${import.meta.env.BASE_URL}thought_lab/table_tennis_bots/cover.webp`,
+      liveLink: { href: 'https://github.com/KD-27/table-tennis-bots', label: 'View on GitHub' },
+      introduction: "What does it take for two robots to keep a table tennis ball in the air? Each of mine has a four-wheel swerve base, a 6-joint arm and a bat, and nothing moves the ball except gravity, air drag and whatever it hits. It began as two robots and one ball, and ended with four robots under attack from my keyboard and a squash match.",
+      tags: ['MuJoCo', 'FreeCAD', 'Python', 'Swerve Drive', '6-Joint Arm', 'Simulation', 'Claude'],
       status: 'published',
-      publishedDate: 'November 2026',
+      publishedDate: 'December 2026',
       readTime: '5 min read',
       contentBlocks: [
-        { type: 'callout', variant: 'tip', content: "Play it here, free, with no download and no sign-up: https://omi.kd27.dev" },
-        { type: 'text', content: 'So I built it, pair-programming with an AI assistant (Claude). This post covers what it does and how it works under the hood.' },
+        { type: 'callout', variant: 'info', content: 'This is a simulation project. Everything was designed and tested in simulation, and no robot has been built.' },
+        { type: 'text', content: 'I built it with Claude (Opus 5.6) as a collaborator. The robot is drawn in FreeCAD and simulated in MuJoCo, and both read their sizes from the same file, so the drawing and the physics always agree.' },
 
-        { type: 'heading', content: 'What you can do', level: 2 },
-        { type: 'list', items: [
-          'Play against bots: you and Gayashan against Dilusha and Dhanushka. Pick a game length from 5 to 10 කැටකොළ, so a quick 5 fits in a lunch break.',
-          'Play with friends: create a table, share the link on WhatsApp, and start. Bots take the empty seats. The host can move people between teams or mix the teams.',
-          'The real rules, including the regional ones: trump calling from the first 4 cards, calling the 5th–8th card blind, කපෝති, Half Court and Full Court (with the 2-card exchange), සෙපොරු and රෙපොරු draws, folding a weak hand, automatic folds, and යටින් අදිනවා (Yatin adinawa) when cutting.',
-          'Physical-feeling cards: riffle, Hindu, pile and wash shuffles; cutting by tapping the pack where you want to cut; dealing four at a time; කැටකොළ money cards that flip over as you win them.',
-          "A suggestions box, because Omi rules change from town to town. Players can tell me how they play, and I'll use that to decide which rule options to add."
+        { type: 'heading', content: 'Four games', level: 2 },
+        {
+          type: 'timeline',
+          entries: [
+            {
+              label: 'VERSION 1',
+              title: 'Two robots, one ball',
+              detail: 'The robots pass one ball back and forth. Each pass is aimed up to 0.3 m to either side, so the bases have to drive and turn to reach it while the arms swing.',
+              stat: { value: '220', label: 'passes from 10 random starts, no drops' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/table_tennis_bots/rally.mp4` }]
+            },
+            {
+              label: 'VERSION 2',
+              title: 'Four robots that swap places',
+              detail: 'Two pairs keep two balls up. After each of their hits, the two robots on the left change places and play each other\'s ball.',
+              stat: { value: '90', label: 'swaps without a drop or a collision' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/table_tennis_bots/swap.mp4` }]
+            },
+            {
+              label: 'VERSION 3',
+              title: 'Chaos mode',
+              detail: 'Four robots in a circle pass at random, spin, hit high lobs and swap places. Nothing is scripted. You are the villain: from the keyboard you can shove robots, blow wind, smack balls and throw in extra ones.',
+              stat: { value: '316', label: 'hits in calm play, no drops' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/table_tennis_bots/chaos.mp4` }]
+            },
+            {
+              label: 'VERSION 4',
+              title: 'Squash',
+              detail: 'Two robots, one wall, first to 5 points. This time each one tries to make the other miss.',
+              stat: { value: '9 of 10', label: 'matches won by picking shots over hitting at random' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/table_tennis_bots/squash.mp4` }]
+            }
+          ]
+        },
+
+        { type: 'heading', content: 'How a pass works', level: 2 },
+        { type: 'list', ordered: true, items: [
+          "A filter works out the ball's path from 250 position readings a second, each off by about 2 mm.",
+          'The receiver predicts where the ball will fall to hitting height, and works out the bat angle and speed that send it back.',
+          'The base drives there while the arm brings the bat to that point at that moment.',
+          "After each hit, the robot compares the ball's path with its plan and corrects the next one."
         ] },
 
-        { type: 'heading', content: "How it's built", level: 2 },
+        { type: 'heading', content: 'How a robot picks a squash shot', level: 2 },
+        { type: 'text', content: 'Before each hit, a robot imagines 315 shots. For each one it works out the bounces off the wall and floor, and drops the ones that are unsafe or that its arm cannot play. Then it plays the shot that leaves the other robot the least time to get there. All 10 test matches had a winner, with 4.8 hits per rally on average.' },
+
+        { type: 'heading', content: 'What breaks them', level: 2 },
+        { type: 'text', content: 'I made each game harder until it failed, because the limits say more than the clean runs:' },
+        { type: 'list', items: [
+          'Passes 0.8 m to the side are sometimes missed. Up to 0.5 m, none were.',
+          'Swapping places in under 1.2 seconds tips the robots over.',
+          'A random attack every second for 10 seconds caused 10 drops and 2 falls across three games. From 3 seconds after the attacks stopped, there were none.'
+        ] },
+        { type: 'text', content: 'Attacking them also showed three faults, now fixed: they tipped over, they learned bad aim from balls I had smacked, and they played on with a twisted arm.' },
+
+        { type: 'heading', content: 'What it leaves out', level: 2 },
+        { type: 'list', items: [
+          'The robots know their own position exactly, and the ball readings have no delay. Real cameras would be harder.',
+          'Motors reach their torque at once and the gears have no play.',
+          "Spin changes the bounces in squash, but doesn't bend the ball's flight.",
+          'The robot parts are solid shapes, with no motors, bearings or wiring inside, so they cannot be built from these files yet.'
+        ] },
+
+        { type: 'heading', content: 'Try it', level: 2 },
+        { type: 'text', content: 'It runs in Python, and you can watch each game live or play the villain yourself. The guide, code and full-quality videos are on GitHub: https://github.com/KD-27/table-tennis-bots' }
+      ]
+    },
+
+    // =====================================================================
+    // DIY Drone - open-source indoor drone, designed and simulated
+    // =====================================================================
+    {
+      id: 'diy-drone',
+      title: 'DIY Drone',
+      subtitle: 'An open-source indoor drone that explores without GPS, finds a marker and flies itself home, in simulation',
+      icon: 'Plane',
+      category: 'project',
+      coverImage: `${import.meta.env.BASE_URL}thought_lab/diy_drone/cover.webp`,
+      liveLink: { href: 'https://github.com/KD-27/diy-drone', label: 'View on GitHub' },
+      introduction: "A 250 mm drone designed from scratch: the frame, three circuit boards and the software that decides where to fly. In simulation it takes off in a room it has never seen, draws its own map, finds a printed marker, then flies home and lands, all without GPS.",
+      tags: ['ArduPilot', 'MuJoCo', 'KiCad', 'FreeCAD', 'Python', 'Autonomous Navigation', 'Open Source', 'Claude'],
+      status: 'published',
+      publishedDate: 'December 2026',
+      readTime: '5 min read',
+      contentBlocks: [
+        { type: 'callout', variant: 'info', content: "Designed and simulated, not built or flight-tested. The program that reads the real sensors on the drone isn't written yet." },
+        { type: 'text', content: 'I built it with Claude (Opus 5.6) as a collaborator. Every design file is free and open.' },
+        { type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/film.mp4`, caption: 'The whole project in 76 seconds: the design, the boards and the simulated flights' },
+
+        { type: 'heading', content: 'At a glance', level: 2 },
+        { type: 'list', items: [
+          '250 mm from motor to motor, with 5-inch propellers inside guards.',
+          '617 g at take-off (calculated), and about 10 minutes of hover (estimated).',
+          'About $596 in parts for one drone (estimated).',
+          'Sees with a 360° laser scanner, a forward depth sensor, a camera, and a flow and height sensor underneath.',
+          'A Raspberry Pi Zero 2 W decides where to go, and ArduPilot keeps it flying. A pilot can take over by radio at any moment.'
+        ] },
+
+        { type: 'heading', content: 'A frame that grew like a tree', level: 2 },
+        { type: 'text', content: 'I compared four organic shapes and chose this one: thin branches split, join again and hold every part in place. It prints in one piece. Every bought part was modelled to size first, so fit, balance and strength were checked before any board was drawn. The propeller guards are two woven vines, 11.4 g each.' },
+        { type: 'gallery', images: [
+          { src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/frame.webp`, caption: 'The bare frame' },
+          { src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/guard.webp`, caption: 'A propeller inside its vine guard' },
+          { src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/stack.webp`, caption: 'Boards stacked under the laser scanner' }
+        ] },
+
+        { type: 'heading', content: 'Three circuit boards', level: 2 },
+        { type: 'text', content: "All three were designed in KiCad for this drone and pass its electrical and layout checks. ArduPilot compiles for the flight controller." },
+        { type: 'list', items: [
+          'Flight controller (38 × 38 mm, 4 layers): runs ArduPilot on an STM32H743 and keeps the drone level.',
+          'Motor drivers (42 × 42 mm, 6 layers): drives four motors, up to 56 A in total in short bursts.',
+          'Power and sensors (65 × 30 mm, 4 layers): powers and connects the Raspberry Pi and the sensors.'
+        ] },
+        { type: 'gallery', contain: true, images: [
+          { src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/board_a.webp`, caption: 'Flight controller' },
+          { src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/board_b.webp`, caption: 'Motor drivers' },
+          { src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/board_c.webp`, caption: 'Power and sensors' }
+        ] },
+
+        { type: 'heading', content: 'How it flies itself', level: 2 },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_drone/how-it-works.webp`, caption: 'The Raspberry Pi decides where to go ten times a second, and the flight controller keeps the drone in the air' },
+        { type: 'list', ordered: true, items: [
+          'Look around: it turns once on the spot and starts its map.',
+          'Explore: it flies to the nearest edge of what it knows, keeping clear of anything it sees.',
+          'Find the marker: three camera sightings must agree before it counts.',
+          'Go home: it plans a route back through its own map and lands.'
+        ] },
+
+        { type: 'heading', content: 'Results, all in simulation', level: 2 },
+        { type: 'list', items: [
+          '30 of 30 random rooms passed: marker found, back home, nothing touched.',
+          'With no marker to find, it mapped at least 99.8% of the floor in 3 of 3 rooms.',
+          "It stayed at least 45 cm from a table, a lamp and a chair that the flat scanner can't see. Without the forward depth sensor, it hit the lamp.",
+          'It held its place within 9 cm for 20 seconds in light wind, without GPS.'
+        ] },
+        { type: 'text', content: 'An earlier version failed room 5 because the drone waited forever in a doorway. I fixed that, then flew all 30 rooms again with the same code.' },
+
+        { type: 'heading', content: "What isn't proven yet", level: 2 },
+        { type: 'list', items: [
+          "Vibration, and the drone's own air bouncing off walls and the floor, are not simulated.",
+          'Motor thrust is calculated from a test of a similar motor, not measured.',
+          'The room missions have no wind.',
+          'The motor driver board can only hold full throttle in bursts, by calculation. It needs checking on a real board.'
+        ] },
+
+        { type: 'heading', content: 'Try it', level: 2 },
+        { type: 'text', content: 'The simulation runs on an ordinary Windows laptop, and you can fly the drone yourself with the keyboard. Code, CAD, boards and the build guide: https://github.com/KD-27/diy-drone' }
+      ]
+    },
+
+    // =====================================================================
+    // DIY Motor - closed-loop brushless motor, designed and simulated.
+    // The GitHub repo is private, so nothing here links to it.
+    // =====================================================================
+    {
+      id: 'diy-motor',
+      title: 'DIY Motor',
+      subtitle: 'A closed-loop brushless motor designed from scratch: magnets, encoder, driver board and control code',
+      icon: 'Cog',
+      category: 'project',
+      coverImage: `${import.meta.env.BASE_URL}thought_lab/diy_motor/cover.webp`,
+      introduction: "Robots are full of motors that somebody else designed. I wanted to understand one all the way down, so I designed my own: the magnetics, the mechanics, a driver board with a built-in encoder, and the firmware that holds torque, speed and position.",
+      tags: ['FEMM', 'FreeCAD', 'KiCad', 'MuJoCo', 'Field-Oriented Control', 'STM32', 'C', 'Claude'],
+      status: 'published',
+      publishedDate: 'December 2026',
+      readTime: '5 min read',
+      contentBlocks: [
+        { type: 'callout', variant: 'info', content: 'This is a simulation project. Everything was designed and tested in simulation, and the motor has not been built.' },
+        { type: 'text', content: 'I built it with Claude (Opus 5.6) as a collaborator.' },
+        { type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/film.mp4`, caption: 'From specification to closed-loop control in 103 seconds' },
+
+        { type: 'heading', content: 'At a glance', level: 2 },
+        { type: 'list', items: [
+          'Brushless outrunner with 12 slots and 14 magnets, 60 mm across and 58 mm long.',
+          '0.33 Nm of continuous torque with no heatsink, and 0.52 Nm when mounted on metal.',
+          '24 V supply, about 2,900 rpm with no load.',
+          '441 g, calculated, without the electronic parts.',
+          '14-bit magnetic encoder and driver on one round board at the back.'
+        ] },
+
+        { type: 'heading', content: 'Starting with the magnetic field', level: 2 },
+        { type: 'text', content: "The core, magnets and winding came first, in FEMM. Torque worked out separately from the magnet flux agrees with FEMM's own figure to within 0.1% at 5 A. A heat model then set the limits: at 5 A the motor can run all day in still air, but at 8 A it has to be mounted on metal." },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/magnetics.webp`, caption: 'The simulated magnetic field at 5 A' },
+
+        { type: 'heading', content: 'Every part, drawn by a script', level: 2 },
+        { type: 'text', content: 'The FreeCAD model takes its sizes straight from the magnetic design, so the two always agree. A script checks that nothing overlaps, and a strength check gives the shaft a safety factor of 4.6 at three times the 8 A torque.' },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/exploded.webp`, caption: 'Every part, spread out along the shaft' },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/cutaway.webp`, caption: 'Cut open: coils, bearings, the encoder magnet and the driver board' },
+
+        { type: 'heading', content: 'A driver board you can swap', level: 2 },
+        { type: 'text', content: "The board is 53 mm across with 6 layers of copper. The motor wires end on threaded posts, so a burnt board comes off with a screwdriver and no soldering. It passes KiCad's electrical and layout checks." },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/board.webp`, caption: 'Left: the side facing the motor, with the encoder in the centre. Right: the side facing the cover' },
+        { type: 'text', content: 'Passing those checks was not enough. A design review still found real problems:' },
+        { type: 'list', items: [
+          'Current readings were up to 15% high on one phase, because the sense lines joined the ground copper in the wrong place. After the fix, all three are within 1.4%.',
+          'The board ran too hot. Raised lands in the cover with soft thermal pads brought its hottest point at 8 A from about 130 °C down to 105 °C.',
+          'Five parts were rated only to 85 °C, next to a motor base that can reach 101 °C. They are now 125 °C versions.'
+        ] },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/heat.webp`, caption: 'Simulated board temperature, without and with thermal pads' },
+
+        { type: 'heading', content: 'Closing the loop', level: 2 },
+        { type: 'text', content: "The firmware runs field-oriented control 20,000 times a second. The control code touches no hardware, so the same file runs on the board's processor and in the MuJoCo simulation, where it sees only raw sensor counts with noise, delay and offsets included. It passes 30 tests." },
+        { type: 'list', items: [
+          'Torque step to 0.33 Nm: 90% reached in 0.3 ms.',
+          'Speed step to 1,910 rpm: 65 ms, with 0.5% overshoot.',
+          'Sudden 0.3 Nm load at that speed: slows by 90 rpm and recovers in 13 ms.',
+          'Position: within 0.32° in the worst of 8 simulated motors, each with its own random sensor errors.'
+        ] },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/diy_motor/closed_loop.webp`, caption: 'Torque, speed and position steps, load changes, and position error across 8 simulated motors' },
+
+        { type: 'heading', content: 'What it leaves out', level: 2 },
+        { type: 'list', items: [
+          "The magnetic simulation is 2D, so a real motor's torque would be a little lower.",
+          'Cooling figures are typical values, not measurements. With half the assumed cooling, 5 A would be too much and the limit drops to 4.5 A.',
+          'The firmware has run in a processor emulator, not on a real chip.',
+          'Manufacturing tolerances are not included.'
+        ] }
+      ]
+    },
+
+    // =====================================================================
+    // Games - browser card games (games.kd27.dev). Was the 'omi' article.
+    // New game: add its heading, picture and text under "The games", then update the
+    // subtitle, introduction and cover (public/thought_lab/games/).
+    // =====================================================================
+    {
+      id: 'games',
+      title: 'Games',
+      subtitle: 'Free 3D card games you can play in your browser: Omi, Spades and Call Break',
+      icon: 'Gamepad2',
+      category: 'project',
+      coverImage: `${import.meta.env.BASE_URL}thought_lab/games/cover.webp`,
+      liveLink: { href: 'https://games.kd27.dev', label: 'Play the games' },
+      introduction: "It started with Omi (ඕමි), the card game every Sri Lankan has played at some point: at home, in the office break room, on a long bus trip. I wanted a version that feels like sitting at a real table, opens from a WhatsApp link and lets you grab three friends for a quick game. Then the same table turned out to work for other card games, so now there are three, and more are on the way.",
+      tags: ['Game', 'Three.js', 'Cloudflare', 'Multiplayer', 'Monte Carlo bots', 'Claude'],
+      status: 'published',
+      publishedDate: 'December 2026',
+      readTime: '6 min read',
+      contentBlocks: [
+        { type: 'callout', variant: 'tip', content: 'Play them all here, free, with no download and no sign-up: https://games.kd27.dev' },
+        { type: 'text', content: 'I built them pair-programming with Claude. This post covers what each game is and how they work under the hood.' },
+
+        { type: 'heading', content: 'The games', level: 2 },
+
+        { type: 'heading', content: 'Omi (ඕමි)', level: 3 },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/games/omi.webp`, alt: 'Omi on a green 3D card table' },
+        { type: 'text', content: "Sri Lanka's favourite: two teams of two, 32 cards, eight tricks a hand, and a lot of shouting when someone goes for කපෝති. It has the real rules, including the regional ones: calling trumps from the first 4 cards, Half Court and Full Court, සෙපොරු and රෙපොරු draws, and යටින් අදිනවා (Yatin adinawa) when cutting. Pick a game length from 5 to 10 කැටකොළ, so a quick 5 fits in a lunch break." },
+        { type: 'text', content: 'Play Omi: https://omi.kd27.dev' },
+
+        { type: 'heading', content: 'Spades', level: 3 },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/games/spades.webp`, alt: 'Spades on a blue 3D card table' },
+        { type: 'text', content: 'The American classic, in two teams of two. Bid your tricks, watch your bags, and go Nil if you dare. Every hand ends with a clear breakdown of the points, and games run to 250, 300 or 500.' },
+        { type: 'text', content: 'Play Spades: https://spades.kd27.dev' },
+
+        { type: 'heading', content: 'Call Break', level: 3 },
+        { type: 'image', src: `${import.meta.env.BASE_URL}thought_lab/games/callbreak.webp`, alt: 'Call Break on a red 3D card table' },
+        { type: 'text', content: "A favourite in Nepal and India, and everyone plays for themselves. Call how many tricks you'll win, beat the highest card when you can, and remember that spades are always trump. The highest total after 5 rounds wins. You can set the bots to easy, normal or hard." },
+        { type: 'text', content: 'Play Call Break: https://callbreak.kd27.dev' },
+
+        { type: 'heading', content: "How they're built", level: 2 },
+        { type: 'text', content: 'All three share the same design: a 3D table, bots that play fair, and a server that runs the online tables. Only the rules, the scoring and the look change from game to game.' },
+
         { type: 'heading', content: 'The table: Three.js', level: 3 },
-        { type: 'text', content: "The table, cards and animations are plain JavaScript with Three.js. There's no game engine and no build step. Each card is a small 3D object with a tween system on top, which handles flips, fans, the cut lift, the trump \"cut\" slam and the kapothi celebration. The interface (scoreboards, prompts, the move clock) sits on top as ordinary HTML, so it stays sharp and accessible on phones." },
+        { type: 'text', content: "The table, cards and animations are plain JavaScript with Three.js. There's no game engine and no build step. Each card is a small 3D object that can flip, fan and slide. The interface (scoreboards, prompts, the move clock) sits on top as ordinary HTML, so it stays sharp on phones." },
 
         { type: 'heading', content: 'The bots: they play fair', level: 3 },
-        { type: 'text', content: "I wanted bots that play well without cheating, so they never see anyone else's cards, their partner's included. Each bot uses Perfect Information Monte Carlo (PIMC):" },
+        { type: 'text', content: "I wanted bots that play well without cheating, so they never see anyone else's cards. Each bot uses Perfect Information Monte Carlo (PIMC):" },
         { type: 'list', ordered: true, items: [
-          'It keeps track of what it legally knows: its own hand, every card played, which suits each player has run out of, and any cards shown face up (the යටින් අදිනවා cards, or a blind trump card).',
-          'It deals the unseen cards to the other players at random, about 70 times, but only in ways that fit what it knows.',
+          'It keeps track of what it legally knows: its own hand, every card played, and which suits each player has run out of.',
+          'It deals the unseen cards to the other players at random, dozens of times, but only in ways that fit what it knows.',
           'For each card it could play, it plays the rest of the hand out quickly on each of those imagined deals.',
-          'It plays the card with the best average result, measured in කැටකොළ won or lost, not just tricks.'
+          "It plays the card with the best average result, counted in that game's own points, not just tricks."
         ] },
-        { type: 'text', content: 'The same idea drives trump calls and the Half Court, Full Court and කපෝති decisions. A decision takes about 15 ms. To tune the bots, I ran thousands of bot-against-bot hands and kept only the changes that actually helped.' },
+        { type: 'text', content: 'The same idea drives the bidding: trump calls and කපෝති in Omi, bids in Spades and calls in Call Break. To tune the Omi bots, I ran thousands of bot-against-bot hands and kept only the changes that actually helped.' },
 
         { type: 'heading', content: 'Multiplayer: the server runs the game', level: 3 },
-        { type: 'text', content: "For online tables I didn't want a design where one player's browser runs the game, because that player could peek at everyone's cards. Instead, every table is a Cloudflare Durable Object, a small stateful server that:" },
+        { type: 'text', content: "I didn't want a design where one player's browser runs the game, because that player could peek at everyone's cards. Instead, every online table is a Cloudflare Durable Object, a small stateful server that:" },
         { type: 'list', items: [
           'shuffles, deals, checks every move and runs the bots for empty seats;',
           'sends each player only what that player is allowed to see, so the other hands never reach your phone;',
-          'runs exactly the same rules-and-bots code as the single-player game.'
+          'runs the same rules-and-bots code as the single-player game.'
         ] },
-        { type: 'text', content: "The browser just turns the server's events into the same 3D animations. Some details that made it feel solid:" },
+        { type: 'text', content: 'Some details that made it feel solid:' },
         { type: 'list', items: [
-          'Everyone sees themselves at the bottom: seats are rotated on each device.',
-          'A 30-second move clock is shown to everyone. If time runs out, a bot makes that one move.',
-          'Disconnects get a 30-second grace period. If you reload or switch apps, you rejoin and the table catches up instantly, by replaying the game so far with the animations skipped.',
+          'Create a table, share the link and start. Bots take the empty seats.',
+          'You get 30 seconds for a move. If time runs out, a bot makes that one move for you.',
+          'If you lose your connection, your seat is held for 30 seconds so you can come back.',
           "Emoji reactions only, no chat, so partners can't signal their cards."
         ] },
 
         { type: 'heading', content: 'Hosting: almost free', level: 3 },
         { type: 'list', items: [
-          'Game website: Cloudflare Pages (free)',
-          'Online tables: Cloudflare Workers + Durable Objects (free, plenty for a few hundred players a day)',
-          'Suggestions box: Supabase, insert-only (free)',
-          'Visitor stats: Cloudflare Web Analytics, no cookies (free)',
-          'Domain: kd27.dev (about $8 for the first year)'
+          'Game websites: Cloudflare Pages (free)',
+          'Online tables: Cloudflare Workers + Durable Objects (free at this size)',
+          'Feedback box: Supabase, insert-only (free)',
+          'Domain: kd27.dev (about $8 for the first year), with each game on its own subdomain'
         ] },
         { type: 'text', content: 'Every push to GitHub redeploys both the website and the table server automatically.' },
 
         { type: 'heading', content: 'Things I learned', level: 2 },
         { type: 'list', items: [
           'Card games are mostly about hidden information. Fair bots and a cheat-proof server both come down to the same question: who is allowed to know what, and when.',
-          "\"Feel\" is in the small things: tapping the pack exactly where you want to cut, the trump suit animating out of the ඕමි emblem, a clock draining next to your friend's name.",
-          'Real rules are regional. The suggestions box is part of the plan: the community will decide which variants to add.'
+          '"Feel" is in the small things: tapping the pack exactly where you want to cut, or a clock draining next to your friend\'s name.',
+          'Real rules are regional. Players can send me how they play from inside each game, and that decides which rule options to add next.'
         ] },
 
-        { type: 'heading', content: "What's next", level: 2 },
-        { type: 'list', items: [
-          'Collect suggestions from the first players, then add the most requested rule variants.',
-          'Public quick-match, once enough people are playing at the same time.',
-          'More games on kd27.dev.'
-        ] },
-        { type: 'text', content: 'If you play Omi differently where you live, or find a bug, use the 💬 Suggestion button in the game. I read every one.' },
-        { type: 'callout', variant: 'tip', content: 'Play Omi: https://omi.kd27.dev' }
+        { type: 'callout', variant: 'tip', content: 'Find a bug, or play by different rules? Use the feedback button inside any game. I read every one. https://games.kd27.dev' }
       ]
     },
 
