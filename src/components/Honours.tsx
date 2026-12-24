@@ -17,7 +17,8 @@ const Honours: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
       </PageLink>
     }
   >
-    <ul className="grid gap-x-8 gap-y-2.5 text-[15px] leading-snug sm:grid-cols-2">
+    {/* The first column fits its longest award, so no line wraps and leaves a hole beside it */}
+    <ul className="grid gap-x-8 gap-y-2.5 text-[15px] leading-snug lg:grid-cols-[max-content_1fr]">
       {FEATURED.map((item) => {
         const [name, distinction] = item.title.split('|').map((part) => part.trim());
         return (

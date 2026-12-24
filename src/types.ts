@@ -3,7 +3,10 @@ import type { Route } from './utils/routes';
 /** One line in the dated list under the intro; links to a page on this site or elsewhere */
 export interface NewsItem {
   date: string;
+  headline: string;
   text: string;
+  /** Only the lead story, the first item, shows one */
+  photo?: { src: string; caption: string };
   route?: Route;
   href?: string;
 }
@@ -84,7 +87,7 @@ export interface ResearchPaper {
     result?: string;
     limitation?: string;
   };
-  /** The one number worth stopping for. Papers with one are shown large; the rest are listed smaller */
+  /** The one number worth stopping for. Shown on the lead paper, the first in the list */
   highlight?: { value: string; label: string };
   tags: string[];
 }

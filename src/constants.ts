@@ -58,12 +58,33 @@ export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
 
-// Short dated strip under the intro, newest first. Four fit in a row, so drop the oldest when adding one.
+// The newspaper under the intro. The first item is the lead story, with a photo; the rest run as
+// short briefs, newest first. Three briefs fill the column, so drop the oldest when adding one.
 export const NEWS: NewsItem[] = [
-  { date: 'Dec 2026', text: 'FusionGrasp published at ACRA 2026', href: FUSIONGRASP_PDF },
-  { date: 'Dec 2026', text: 'DIY Drone released as open source', route: { page: 'thought-lab-article', id: 'diy-drone' } },
-  { date: 'Nov 2026', text: 'Quadruped paper under review at IJIRA' },
-  { date: 'Mar 2026', text: 'Lazy Coulomb Planner released as a ROS 2 Nav2 plugin', route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' } },
+  {
+    date: 'Dec 2026',
+    headline: 'Indoor drone maps an unseen room, then flies itself home',
+    text: 'In simulation, DIY Drone explores without GPS, finds a printed marker and lands back where it began. It passed all 30 random rooms, and every design file is free.',
+    photo: { src: `${import.meta.env.BASE_URL}home/news-drone.webp`, caption: 'DIY Drone exploring a test room, in simulation' },
+    route: { page: 'thought-lab-article', id: 'diy-drone' },
+  },
+  {
+    date: 'Dec 2026',
+    headline: 'FusionGrasp published at ACRA 2026',
+    text: 'A robot arm that picks between gripping and suction to sort mixed waste.',
+    href: FUSIONGRASP_PDF,
+  },
+  {
+    date: 'Nov 2026',
+    headline: 'Quadruped paper goes to review',
+    text: 'Submitted to the International Journal of Intelligent Robotics and Applications.',
+  },
+  {
+    date: 'Mar 2026',
+    headline: 'Lazy Coulomb Planner released',
+    text: 'The path planner is out as an open-source ROS 2 Nav2 plugin.',
+    route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' },
+  },
 ];
 
 /*
@@ -630,7 +651,6 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
       result: 'Walks at ~20 cm/s, turns at ~30°/s, solves IK in real time; foot trajectories differ in stability (ANOVA p = 0.03).',
       limitation: 'Open-loop servos and flat terrain only.'
     },
-    highlight: { value: '20 cm/s', label: 'walking speed, from a 2.6 kg robot that costs about US$600 to build' },
     tags: ['Five-bar parallel mechanism', 'Inverse kinematics', 'Quadruped robot', 'ROS2', 'Trajectory optimization']
   },
   {
@@ -675,19 +695,19 @@ export const SKILLS: SkillCategory[] = [
     title: 'Mechanical Design',
     usedIn: ['Elissa 1.0 quadruped', 'Mars rover'],
     icon: 'PenTool',
-    skills: ['SolidWorks', 'Fusion 360', 'ANSYS', 'MATLAB/Simulink']
+    skills: ['SolidWorks', 'Fusion 360', 'FreeCAD with CalculiX', 'ANSYS', 'MATLAB/Simulink']
   },
   {
     title: 'PCB & Electronics',
     icon: 'Layers',
     context: 'KiCad and EasyEDA for small boards: buck converters, servo power distribution and LED chasers. Proteus and LTspice from university coursework.',
-    skills: ['KiCad', 'EasyEDA', 'Proteus', 'LTspice']
+    skills: ['KiCad', 'EasyEDA', 'FEMM', 'Proteus', 'LTspice']
   },
   {
     title: 'Robotics',
     usedIn: ['Lazy Coulomb Planner (C++, Nav2)', 'Elissa 1.0 quadruped', 'Mars rover'],
     icon: 'Bot',
-    skills: ['ROS2', 'Gazebo Simulation', 'Kinematic Modeling', 'SLAM/Navigation']
+    skills: ['ROS 2', 'Gazebo', 'MuJoCo', 'Kinematic Modeling']
   },
   {
     title: 'Programming & AI',
