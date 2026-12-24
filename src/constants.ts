@@ -61,7 +61,7 @@ const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_pro
 // The three silent loops on the first screen: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
 export const OPENING_CLIPS: OpeningClip[] = [
-  { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a quadruped I led' },
+  { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a walking quadruped I led, with my own kinematics and circuit boards' },
   { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
   { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
 ];
@@ -82,6 +82,16 @@ export const SELECTED_WORK: SelectedWork[] = [
     image: `${import.meta.env.BASE_URL}home/lcp.svg`,
   },
   {
+    route: { page: 'thought-lab-article', id: 'smart-relief-robot' },
+    title: 'Smart Relief Robot',
+    status: 'Built',
+    year: '2026',
+    description: 'Dodges obstacles, picks up a cube and follows 12.8 m of broken line to deliver it, with nobody driving.',
+    part: 'My own design, wiring and firmware. It completed the full 4 m × 4 m arena.',
+    image: `${import.meta.env.BASE_URL}home/relief.webp`,
+    clip: 'relief',
+  },
+  {
     route: { page: 'project', id: 'rick-and-roll' },
     title: 'Rick and Roll',
     status: 'Built',
@@ -99,16 +109,6 @@ export const SELECTED_WORK: SelectedWork[] = [
     part: 'Solo project, built with AI.',
     image: `${import.meta.env.BASE_URL}home/tennis.webp`,
     clip: 'tennis',
-  },
-  {
-    route: { page: 'thought-lab-article', id: 'diy-motor' },
-    title: 'DIY Motor',
-    status: 'Simulated',
-    year: '2026',
-    description: 'A brushless motor designed from scratch: magnets, driver board, encoder and control code.',
-    part: 'Solo project, built with AI. Not yet made.',
-    image: `${import.meta.env.BASE_URL}home/motor.webp`,
-    clip: 'motor',
   },
 ];
 
