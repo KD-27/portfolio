@@ -101,7 +101,7 @@ const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onSelectArticle, onBack
     {
       id: 'ai',
       title: 'Built with AI',
-      blurb: "Apps and tools I've built with AI as a collaborator",
+      blurb: "Robots, games, apps and tools I've built with AI as a collaborator",
       articles: visible.filter((a) => a.category === 'project'),
     },
   ].filter((g) => g.articles.length > 0);

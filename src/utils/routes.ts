@@ -36,13 +36,16 @@ export const pathFor = ({ page, id }: Route): string => {
   }
 };
 
-/** Reads 'thought-lab/omi', 'projects/elissa', 'honours' etc. (from a path or an old #link) */
+/** Articles whose link changed: old id -> new id. The build also writes a page at each old link. */
+export const RENAMED_ARTICLES: Record<string, string> = { omi: 'games' };
+
+/** Reads 'thought-lab/games', 'projects/elissa', 'honours' etc. (from a path or an old #link) */
 const parseParts = (raw: string): Route => {
   const [section, rawId] = raw.replace(/^[#/]+/, '').split('/').filter(Boolean);
   const id = rawId ? decodeURIComponent(rawId) : null;
   if (section === 'honours') return { page: 'honours', id: null };
   if (section === 'projects' && id) return { page: 'project', id };
-  if (section === 'thought-lab') return id ? { page: 'thought-lab-article', id } : { page: 'thought-lab', id: null };
+  if (section === 'thought-lab') return id ? { page: 'thought-lab-article', id: RENAMED_ARTICLES[id] ?? id } : { page: 'thought-lab', id: null };
   return { page: 'home', id: null };
 };
 
@@ -55,7 +58,11 @@ export const currentRoute = (): Route => {
     return legacy;
   }
   const path = pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
-  return parseParts(path);
+  const route = parseParts(path);
+  // An old article link still opens the article; show its new address
+  const oldId = path.match(/^thought-lab\/([^/]+)/)?.[1];
+  if (oldId && RENAMED_ARTICLES[oldId]) window.history.replaceState(null, '', pathFor(route));
+  return route;
 };
 
 export interface PageMeta {
