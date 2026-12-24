@@ -16,7 +16,7 @@
  * Changes here only go live after running `npm run deploy`.
  */
 
-import type { NewsItem, SelectedWork, Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
+import type { NewsItem, OpeningClip, SelectedWork, Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
 import { IS_INDUSTRY } from './audience';
 
 // =========================================
@@ -58,52 +58,50 @@ export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
 
-// The newspaper under the intro. The first item is the lead story, with a photo; the rest run as
-// short briefs, newest first. Three briefs fill the column, so drop the oldest when adding one.
+// The newspaper under the intro. The first item is the lead story, with a photo; the rest are
+// short, newest first. Three fill the column, so drop the oldest when adding one. Keep the photo
+// to something the page doesn't show anywhere else.
 export const NEWS: NewsItem[] = [
   {
-    date: 'Dec 2026',
-    headline: 'Indoor drone maps an unseen room, then flies itself home',
-    text: 'In simulation, DIY Drone explores without GPS, finds a printed marker and lands back where it began. It passed all 30 random rooms, and every design file is free.',
-    photo: { src: `${import.meta.env.BASE_URL}home/news-drone.webp`, caption: 'DIY Drone exploring a test room, in simulation' },
-    route: { page: 'thought-lab-article', id: 'diy-drone' },
-  },
-  {
-    date: 'Dec 2026',
-    headline: 'FusionGrasp published at ACRA 2026',
-    text: 'A robot arm that picks between gripping and suction to sort mixed waste.',
+    date: 'December 2026',
+    headline: 'Our waste-sorting paper is out',
+    text: 'FusionGrasp is in the ACRA 2026 proceedings. A robot arm looks at a pile of rubbish and works out, item by item, whether to grip or to use suction. These are the things it had to pick up.',
+    photo: { src: `${import.meta.env.BASE_URL}home/news-objects.webp`, caption: 'Test objects, from Figure 3 of the paper' },
     href: FUSIONGRASP_PDF,
   },
   {
-    date: 'Nov 2026',
-    headline: 'Quadruped paper goes to review',
-    text: 'Submitted to the International Journal of Intelligent Robotics and Applications.',
+    date: 'December 2026',
+    headline: 'DIY Drone is free to copy',
+    text: 'The frame, the circuit boards and the code are all online. So far it has only flown in simulation.',
+    route: { page: 'thought-lab-article', id: 'diy-drone' },
   },
   {
-    date: 'Mar 2026',
-    headline: 'Lazy Coulomb Planner released',
-    text: 'The path planner is out as an open-source ROS 2 Nav2 plugin.',
+    date: 'November 2026',
+    headline: 'The quadruped paper is with the reviewers',
+    text: 'It went to the International Journal of Intelligent Robotics and Applications. Now we wait.',
+  },
+  {
+    date: 'March 2026',
+    headline: 'My path planner is now a Nav2 plugin',
+    text: 'The Lazy Coulomb Planner is open source, in C++ for ROS 2.',
     route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' },
   },
 ];
 
+// The three silent loops on the first screen: public/home/<file>.mp4, with <file>.webp as its still
+// (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
+export const OPENING_CLIPS: OpeningClip[] = [
+  { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a quadruped I led' },
+  { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
+  { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
+];
+
 /*
- * The four pieces of work featured on the home page, strongest first. `status` says plainly what
- * state each one is in (Built / Released / Simulated). `clip` puts a short silent loop on the first
- * screen (public/home/<clip>.mp4 and .webp, 720 x 450). The Thought Lab page
- * lists everything by `category`, these included.
+ * The four pieces of work featured in the home page's Thought Lab section. `status` says plainly
+ * what state each one is in (Built / Released / Simulated). `clip` plays a silent loop from
+ * public/home instead of a still. Don't feature what OPENING_CLIPS already shows.
  */
 export const SELECTED_WORK: SelectedWork[] = [
-  {
-    route: { page: 'project', id: 'elissa' },
-    title: 'Elissa 1.0 quadruped',
-    status: 'Built',
-    year: '2025',
-    description: 'An inspection robot with five-bar parallel legs. It walks at 20 cm/s and solves its inverse kinematics in closed form, in real time.',
-    part: 'I led a team of three and did the kinematics, control, communication and both PCBs.',
-    image: `${import.meta.env.BASE_URL}projects/ID1/Elissa.webp`,
-    clip: { file: 'elissa', caption: 'Elissa, a quadruped I led' },
-  },
   {
     route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' },
     title: 'Lazy Coulomb Planner',
@@ -114,24 +112,33 @@ export const SELECTED_WORK: SelectedWork[] = [
     image: `${import.meta.env.BASE_URL}home/lcp.svg`,
   },
   {
-    route: { page: 'thought-lab-article', id: 'diy-drone' },
-    title: 'DIY Drone',
-    status: 'Simulated',
-    year: '2026',
-    description: 'An indoor drone designed from scratch. In simulation it maps a room it has never seen, finds a marker and flies home, without GPS.',
-    part: 'Solo project, built with AI. Not yet built or flown.',
-    image: `${import.meta.env.BASE_URL}thought_lab/diy_drone/cover.webp`,
-    clip: { file: 'drone', caption: 'DIY Drone exploring, in simulation' },
+    route: { page: 'project', id: 'rick-and-roll' },
+    title: 'Rick and Roll',
+    status: 'Built',
+    description: 'Sweeps blocks off a table with a spinning hammer, without driving off the edge.',
+    part: 'Won first place in the KDU Sweep the Table contest.',
+    image: `${import.meta.env.BASE_URL}home/rick.webp`,
+    clip: 'rick',
   },
   {
-    route: { page: 'project', id: 'mars-rover' },
-    title: 'Mars rover-inspired robot',
-    status: 'Built',
-    year: '2023',
-    description: 'A six-wheeled robot that maps a room with LiDAR SLAM, plans a path and drives itself to the goal.',
-    part: 'Four-person university project.',
-    image: `${import.meta.env.BASE_URL}projects/ID2/rover_photo.webp`,
-    clip: { file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
+    route: { page: 'thought-lab-article', id: 'table-tennis-bots' },
+    title: 'Table Tennis Bots',
+    status: 'Simulated',
+    year: '2026',
+    description: 'Four robots keep a ball in the air while I attack them from the keyboard.',
+    part: 'Solo project, built with AI.',
+    image: `${import.meta.env.BASE_URL}home/tennis.webp`,
+    clip: 'tennis',
+  },
+  {
+    route: { page: 'thought-lab-article', id: 'diy-motor' },
+    title: 'DIY Motor',
+    status: 'Simulated',
+    year: '2026',
+    description: 'A brushless motor designed from scratch: magnets, driver board, encoder and control code.',
+    part: 'Solo project, built with AI. Not yet made.',
+    image: `${import.meta.env.BASE_URL}home/motor.webp`,
+    clip: 'motor',
   },
 ];
 
@@ -657,7 +664,7 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     id: 'p2',
     title: 'Prediction of Coronary Artery Disease Using Artificial Neural Network',
     abstract: 'Machine learning techniques offer powerful tools for early prediction and diagnosis of Coronary Artery Disease (CAD), a major cause of global mortality, by analyzing complex medical data to recognize patterns that conventional methods might miss, potentially leading to timely interventions and reduced death rates. The objective of this study is to model an Artificial Neural Network for CAD diagnosis, achieving an accuracy of roughly 90%. The Synthetic Minority Over-sampling Technique was employed to address the problem of data imbalance. Leveraging the expertise of a cardiologist, we tuned the feature search to include key clinical characteristics only, such as basic demographics, clinical history, and diagnostic test results. This approach made the interpretations more feasible, and at the same time, improved the predictive efficiency of the model. Optimized tuning of the hyper parameters was done while designing the Artificial Neural Network and the use of dropout layers as an anti- over-fitting technique and batch normalization technique for stabilizing the training phase. To support the created model cross validation at a lower level named stratified k-fold cross validation was done. The model was accurate and reliable compared to conventional machine learning methods. Moreover, it was beneficial to combine clinical knowledge in qualitative feature reduction with the presented technical approach because it led to a more clinically pertinent and accurate model.',
-    image: `${import.meta.env.BASE_URL}projects/ID4/CAD_cover.webp`,
+    image: `${import.meta.env.BASE_URL}research_papers/cad_figure.webp`,
     link: 'https://doi.org/10.64701/irc2024/345/8770',
     publisher: 'KDU 17th International Research Conference, oral presentation',
     venue: 'KDU IRC',

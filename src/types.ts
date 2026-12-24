@@ -11,19 +11,26 @@ export interface NewsItem {
   href?: string;
 }
 
+/** A silent loop on the first screen */
+export interface OpeningClip {
+  route: Route;
+  file: string;
+  caption: string;
+}
+
 /** A featured piece of work on the home page, whichever part of the site its write-up lives in */
 export interface SelectedWork {
   route: Route;
   title: string;
   /** What state it is really in */
   status: 'Built' | 'Released' | 'Simulated';
-  year: string;
+  year?: string;
   description: string;
   /** What I did, or how it was made */
   part: string;
   image: string;
-  /** Silent loop on the first screen: public/home/<file>.mp4 with <file>.webp as its still */
-  clip?: { file: string; caption: string };
+  /** Plays public/home/<clip>.mp4 as a silent loop, with `image` as its still */
+  clip?: string;
 }
 
 export interface Project {

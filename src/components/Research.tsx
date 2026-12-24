@@ -59,21 +59,30 @@ const Title: React.FC<{ paper: ResearchPaper }> = ({ paper }) =>
     paper.title
   );
 
-const Venue: React.FC<{ paper: ResearchPaper }> = ({ paper }) => {
-  const pending = isUnderReview(paper.date);
-  return (
-    <p className="mt-1 text-sm text-muted">
-      <span className="italic">{paper.publisher}</span>,{' '}
-      <span className={`font-medium ${pending ? 'text-warn' : 'text-ok'}`}>
-        {pending ? 'under review' : isAccepted(paper.date) ? 'accepted' : paper.date}
-      </span>
-    </p>
-  );
-};
+const Status: React.FC<{ date: string }> = ({ date }) => (
+  <span className={`font-medium ${isUnderReview(date) ? 'text-warn' : 'text-ok'}`}>
+    {isUnderReview(date) ? 'under review' : isAccepted(date) ? 'accepted' : date}
+  </span>
+);
+
+const Venue: React.FC<{ paper: ResearchPaper }> = ({ paper }) => (
+  <p className="mt-1 text-sm text-muted">
+    <span className="italic">{paper.publisher}</span>, <Status date={paper.date} />
+  </p>
+);
 
 // Hidden rather than left out, so the text is still in the page for search engines
-const Details: React.FC<{ paper: ResearchPaper; open: boolean; className?: string }> = ({ paper, open, className = '' }) => (
+// `full` adds the authors, venue and contribution that the small columns leave out
+const Details: React.FC<{ paper: ResearchPaper; open: boolean; full?: boolean; className?: string }> = ({ paper, open, full, className = '' }) => (
   <div id={`paper-${paper.id}`} hidden={!open} className={`border-l-2 border-rule pl-4 ${className}`}>
+    {full && (
+      <div className="mb-4">
+        <p className="font-serif text-lg leading-snug text-ink">{paper.title}</p>
+        <Authors authors={paper.authors} />
+        <Venue paper={paper} />
+        <p className="mt-2 text-sm text-ink">{paper.contribution}</p>
+      </div>
+    )}
     <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
       {SUMMARY_ROWS.map(([key, label]) =>
         paper.summary[key] ? (
@@ -88,7 +97,7 @@ const Details: React.FC<{ paper: ResearchPaper; open: boolean; className?: strin
   </div>
 );
 
-const FIGURE = 'aspect-[4/3] w-full rounded-sm border border-rule bg-white object-cover';
+const FIGURE = 'w-full rounded-sm border border-rule bg-white object-cover';
 
 const underReview = RESEARCH_PAPERS.filter((p) => isUnderReview(p.date)).length;
 const accepted = RESEARCH_PAPERS.filter((p) => isAccepted(p.date)).length;
@@ -114,10 +123,10 @@ const Research: React.FC = () => {
   });
 
   return (
-    <Section id="research" title="Publications" action={COUNTS}>
+    <Section id="research" title="Publications" action={COUNTS} wide>
       <article>
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-8">
-          <img src={LEAD.image} alt="" loading="lazy" className={FIGURE} />
+        <div className="grid gap-5 sm:grid-cols-[5fr_7fr] sm:gap-8">
+          <img src={LEAD.image} alt="" loading="lazy" className={`aspect-[4/3] ${FIGURE}`} />
           <div className="min-w-0">
             <h3 className="font-serif text-2xl leading-snug text-ink"><Title paper={LEAD} /></h3>
             <Authors authors={LEAD.authors} />
@@ -135,19 +144,21 @@ const Research: React.FC = () => {
         <Details paper={LEAD} open={openId === LEAD.id} className="mt-6" />
       </article>
 
-      <div className="mt-10 grid gap-x-7 gap-y-10 border-t border-rule pt-8 sm:grid-cols-3">
+      <div className="mt-8 grid gap-x-7 gap-y-8 border-t border-rule pt-7 sm:grid-cols-3">
         {OTHERS.map((paper) => (
           <React.Fragment key={paper.id}>
-            <article className="flex min-w-0 flex-col">
-              <img src={paper.image} alt="" loading="lazy" className={FIGURE} />
-              <h3 className="mt-3 font-serif text-lg leading-snug text-ink"><Title paper={paper} /></h3>
-              <Authors authors={paper.authors} />
-              <Venue paper={paper} />
-              <p className="mt-2 text-sm text-ink">{paper.contribution}</p>
-              <div className="mt-auto"><PaperLinks {...linksFor(paper)} /></div>
+            <article className="grid min-w-0 grid-cols-[7rem_1fr] content-start gap-4 sm:block">
+              <img src={paper.image} alt="" loading="lazy" className={`aspect-[4/3] max-sm:object-contain sm:aspect-[5/2] ${FIGURE}`} />
+              <div>
+                <h3 className="font-serif text-[17px] leading-snug text-ink sm:mt-3"><Title paper={paper} /></h3>
+                <p className="mt-1 text-sm text-muted">
+                  {paper.contribution.split(':')[0]}, {paper.venue} <Status date={paper.date} />
+                </p>
+                <PaperLinks {...linksFor(paper)} />
+              </div>
             </article>
             {/* On a phone it opens under its own paper; beside the columns it takes the full width below */}
-            <Details paper={paper} open={openId === paper.id} className="sm:order-last sm:col-span-3" />
+            <Details paper={paper} open={openId === paper.id} full className="sm:order-last sm:col-span-3" />
           </React.Fragment>
         ))}
       </div>

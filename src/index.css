@@ -87,35 +87,3 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-
-/* Thought Lab row on the home page. With a mouse it slides by itself and stops when pointed at;
-   on touch screens, or with reduced motion, it is a plain row to swipe or scroll. */
-.lab-strip {
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.lab-strip-row {
-  display: flex;
-  width: max-content;
-}
-.lab-strip-copy {
-  display: none;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lab-strip {
-    overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
-  }
-  .lab-strip-row {
-    animation: marquee 100s linear infinite;
-  }
-  .lab-strip:is(:hover, :focus-within) .lab-strip-row {
-    animation-play-state: paused;
-  }
-  .lab-strip-copy {
-    display: flex;
-  }
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
