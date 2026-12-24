@@ -27,6 +27,8 @@ export interface Project {
   id: string;
   /** Used in the page link: #projects/<slug> */
   slug: string;
+  /** Its group in the Thought Lab: 'hardware' = Built by hand, 'perspective' = Perspectives */
+  category: 'hardware' | 'perspective';
   title: string;
   description: string;
   longDescription?: string;
@@ -205,7 +207,7 @@ export interface ThoughtLabArticle {
   publishedDate?: string;
   readTime?: string;
   /** 'perspective' = written essays/analysis (default). 'hardware' = physical builds. 'project' = built AI projects/apps. */
-  category?: 'perspective' | 'software' | 'hardware' | 'project';
+  category?: 'perspective' | 'hardware' | 'project';
 }
 
 export interface ThoughtLabData {

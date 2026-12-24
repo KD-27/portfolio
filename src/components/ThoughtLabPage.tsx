@@ -1,14 +1,13 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { SELECTED_WORK, THOUGHT_LAB_DATA } from '../constants';
+import { PROJECTS, THOUGHT_LAB_DATA } from '../constants';
 import type { Project, ThoughtLabArticle } from '../types';
-import { LAB_COUNT, OTHER_ARTICLES, OTHER_PROJECTS, projectCover } from '../utils/lab';
+import { LAB_ARTICLES, LAB_COUNT, projectCover } from '../utils/lab';
 import { CONTAINER } from '../utils/layout';
 import type { Route } from '../utils/routes';
 import BackLink from './BackLink';
 import Contact from './Contact';
 import PageLink from './PageLink';
-import WorkCard from './WorkCard';
 
 interface ThoughtLabPageProps {
   onOpen: (route: Route) => void;
@@ -91,7 +90,8 @@ const ProjectCard: React.FC<{ project: Project; onOpen: (route: Route) => void }
         className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
       />
     </div>
-    <h3 className="mt-4 font-serif text-2xl leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
+    <p className="mt-4 text-sm text-faint">University project</p>
+    <h3 className="mt-1.5 font-serif text-2xl leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
       {project.title}
     </h3>
     <p className="mt-2 text-[15px] leading-relaxed text-muted">{project.description}</p>
@@ -103,35 +103,34 @@ const ProjectCard: React.FC<{ project: Project; onOpen: (route: Route) => void }
 );
 
 const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onOpen, onBack }) => {
-  const articleGroup = (id: string, title: string, blurb: string, match: (a: ThoughtLabArticle) => boolean) => {
-    const articles = OTHER_ARTICLES.filter(match);
-    return {
-      id,
-      title,
-      blurb,
-      cards: articles.map((article) => (
-        <ArticleCard key={article.id} article={article} onClick={() => onOpen({ page: 'thought-lab-article', id: article.id })} />
-      )),
-    };
-  };
+  const articles = (category: ThoughtLabArticle['category']) =>
+    LAB_ARTICLES.filter((a) => (a.category ?? 'perspective') === category).map((article) => (
+      <ArticleCard key={article.id} article={article} onClick={() => onOpen({ page: 'thought-lab-article', id: article.id })} />
+    ));
+  const projects = (category: Project['category']) =>
+    PROJECTS.filter((p) => p.category === category).map((project) => (
+      <ProjectCard key={project.id} project={project} onOpen={onOpen} />
+    ));
 
   const groups = [
     {
-      id: 'selected',
-      title: 'Selected work',
-      blurb: 'Where to start',
-      cards: SELECTED_WORK.map((work) => <WorkCard key={work.title} work={work} onOpen={onOpen} />),
+      id: 'hardware',
+      title: 'Built by hand',
+      blurb: 'Robots and hardware built on the bench, alone or in a team',
+      cards: [...projects('hardware'), ...articles('hardware')],
     },
     {
-      id: 'university',
-      title: 'University projects',
-      blurb: 'Coursework, competitions and early research',
-      cards: OTHER_PROJECTS.map((project) => <ProjectCard key={project.id} project={project} onOpen={onOpen} />),
+      id: 'ai',
+      title: 'Built with AI',
+      blurb: "Robots, games, apps and tools I've built with AI as a collaborator",
+      cards: articles('project'),
     },
-    articleGroup('software', 'Open source', "Software I've designed and released", (a) => a.category === 'software'),
-    articleGroup('essays', 'Perspectives', 'Essays and technical deep dives', (a) => !a.category || a.category === 'perspective'),
-    articleGroup('hardware', 'Built by hand', "Hardware I've designed, soldered and debugged on the bench", (a) => a.category === 'hardware'),
-    articleGroup('ai', 'Built with AI', "Robots, games, apps and tools I've built with AI as a collaborator", (a) => a.category === 'project'),
+    {
+      id: 'perspectives',
+      title: 'Perspectives',
+      blurb: 'Research, ideas and technical deep dives',
+      cards: [...articles('perspective'), ...projects('perspective')],
+    },
   ].filter((g) => g.cards.length > 0);
 
   return (
@@ -174,7 +173,7 @@ const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onOpen, onBack }) => {
                 <h2 className="font-serif text-3xl tracking-tight text-ink">{group.title}</h2>
                 <p className="text-sm text-muted">{group.blurb}</p>
               </div>
-              <div className={`grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 ${group.id === 'selected' ? '' : 'lg:grid-cols-3'}`}>
+              <div className="grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
                 {group.cards}
               </div>
             </div>

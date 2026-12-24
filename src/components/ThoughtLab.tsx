@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SELECTED_WORK } from '../constants';
-import { LAB_COUNT, OTHER_ARTICLES, OTHER_PROJECTS, projectCover } from '../utils/lab';
+import { LAB_COUNT, OTHER_COVERS } from '../utils/lab';
 import type { Route } from '../utils/routes';
 import PageLink from './PageLink';
 import Section from './Section';
@@ -15,8 +15,7 @@ const HOVER_SPEED = 0.3;
 const MIN_COVERS = 6;
 
 const LAB: Route = { page: 'thought-lab', id: null };
-const REST = [...OTHER_ARTICLES.map((a) => a.coverImage), ...OTHER_PROJECTS.map(projectCover)].filter((src) => src !== undefined);
-const COVERS = Array.from({ length: REST.length ? Math.max(MIN_COVERS, REST.length) : 0 }, (_, i) => REST[i % REST.length]);
+const COVERS = Array.from({ length: OTHER_COVERS.length ? Math.max(MIN_COVERS, OTHER_COVERS.length) : 0 }, (_, i) => OTHER_COVERS[i % OTHER_COVERS.length]);
 
 // The home page's Thought Lab section: the selected work, then one row of every other entry's
 // cover sliding past, which opens the full Thought Lab page.
