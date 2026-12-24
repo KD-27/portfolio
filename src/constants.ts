@@ -58,12 +58,14 @@ export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
 
-// The three silent loops on the first screen: public/home/<file>.mp4, with <file>.webp as its still
+// The silent loops on the first screen, four in a row. With a fifth, the first one turns large and
+// the other four sit beside it. Files: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
 export const OPENING_CLIPS: OpeningClip[] = [
   { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a walking quadruped I led, with my own kinematics and circuit boards' },
   { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
   { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
+  { route: { page: 'thought-lab-article', id: 'table-tennis-bots' }, file: 'tennis', caption: 'Table tennis bots under attack, in simulation' },
 ];
 
 /*
@@ -101,14 +103,13 @@ export const SELECTED_WORK: SelectedWork[] = [
     clip: 'rick',
   },
   {
-    route: { page: 'thought-lab-article', id: 'table-tennis-bots' },
-    title: 'Table Tennis Bots',
-    status: 'Simulated',
+    route: { page: 'thought-lab-article', id: 'gait-imu-monitor' },
+    title: 'Seven-IMU Gait Monitor',
+    status: 'Built',
     year: '2026',
-    description: 'Four robots keep a ball in the air while I attack them from the keyboard.',
-    part: 'Solo project, built with AI.',
-    image: `${import.meta.env.BASE_URL}home/tennis.webp`,
-    clip: 'tennis',
+    description: 'Seven sensors strapped to my legs and back learn how I normally walk, then flag what changed and when.',
+    part: 'On a test walk it found the stiff knee without being told.',
+    image: `${import.meta.env.BASE_URL}thought_lab/gait_imu/kit.webp`,
   },
 ];
 

@@ -34,11 +34,12 @@ const ThoughtLab: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) =>
           </PageLink>
         </li>
       ))}
-      <li className="w-36 flex-shrink-0 md:w-auto">
+      {/* Two columns wide, which completes the second row */}
+      <li className="w-36 flex-shrink-0 md:col-span-2 md:w-auto">
         <PageLink
           route={LAB}
           onOpen={onOpen}
-          className="flex aspect-[16/10] w-full items-end justify-between gap-2 rounded-sm bg-ink p-3 text-sm font-medium leading-snug text-paper transition-colors hover:bg-accent"
+          className="flex aspect-[16/10] w-full items-end md:aspect-[3.4] justify-between gap-2 rounded-sm bg-ink p-3 text-sm font-medium leading-snug text-paper transition-colors hover:bg-accent"
         >
           All {LAB_COUNT}, by how they were made
           <ArrowRight size={16} className="flex-shrink-0" />
