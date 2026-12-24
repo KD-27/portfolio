@@ -7,8 +7,8 @@
 export const IS_INDUSTRY = import.meta.env.VITE_AUDIENCE === 'industry';
 
 /** Home-page section order; Header nav follows the same order */
-export type HomeSection = 'research' | 'projects' | 'writing' | 'experience' | 'honours' | 'skills';
+export type HomeSection = 'research' | 'lab' | 'experience' | 'honours' | 'skills';
 
 export const SECTION_ORDER: HomeSection[] = IS_INDUSTRY
-  ? ['projects', 'experience', 'skills', 'research', 'writing', 'honours']
-  : ['research', 'projects', 'writing', 'experience', 'honours', 'skills'];
+  ? ['lab', 'experience', 'skills', 'research', 'honours']
+  : ['research', 'lab', 'experience', 'honours', 'skills'];

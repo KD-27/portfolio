@@ -115,7 +115,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ slug, onBack, onSelectProject
       <div className={`${COLUMN} py-32 text-center`}>
         <p className="mb-4 text-muted">Project not found.</p>
         <button onClick={onBack} className="font-medium text-accent hover:underline">
-          Back to projects
+          Return to Thought Lab
         </button>
       </div>
     );
@@ -149,7 +149,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ slug, onBack, onSelectProject
               className="group mb-10 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors"
             >
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" />
-              Projects
+              Thought Lab
             </button>
 
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
@@ -243,7 +243,7 @@ const ProjectPage: React.FC<ProjectPageProps> = ({ slug, onBack, onSelectProject
                 </span>
               </button>
             ) : <span />}
-            <button onClick={onBack} className="text-sm text-muted hover:text-ink">All projects</button>
+            <button onClick={onBack} className="text-sm text-muted hover:text-ink">All entries</button>
           </div>
         </nav>
       </main>

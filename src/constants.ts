@@ -68,10 +68,10 @@ export const NEWS: NewsItem[] = [
 ];
 
 /*
- * The four pieces of work featured on the home page, strongest first. `status` says plainly what
+ * The four pieces of work featured on the home page and first in the Thought Lab, strongest first. `status` says plainly what
  * state each one is in (Built / Released / Simulated). `clip` puts a short silent loop on the first
- * screen (public/home/<clip>.mp4 and .webp, 720 x 450). University projects not listed here appear
- * under "More projects" by themselves.
+ * screen (public/home/<clip>.mp4 and .webp, 720 x 450). Everything not listed
+ * here still appears in its own group in the Thought Lab.
  */
 export const SELECTED_WORK: SelectedWork[] = [
   {
@@ -834,7 +834,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const THOUGHT_LAB_DATA: ThoughtLabData = {
   pageTitle: 'THOUGHT LAB',
   pageSubtitle: '// PERSPECTIVES & PROJECTS ON ROBOTICS, AI & INTELLIGENT SYSTEMS',
-  introduction: `This is my personal space for thinking out loud and building things at the intersection of robotics and AI. It covers software I've designed and released, hardware I've built by hand, and tools I've built with AI as a collaborator, each written up with what worked and what didn't.`,
+  introduction: `This is where I collect what I build: robots and research projects, software I've released, hardware I've made by hand, and things I've built with AI as a collaborator. Each one is written up with what worked and what didn't.`,
   ctaTitle: 'THOUGHT LAB',
   ctaSubtitle: 'Explore my perspectives and AI-built projects',
   articles: [
