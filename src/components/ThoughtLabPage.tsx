@@ -1,13 +1,16 @@
 import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { THOUGHT_LAB_DATA } from '../constants';
-import type { ThoughtLabArticle } from '../types';
+import { PROJECTS, THOUGHT_LAB_DATA } from '../constants';
+import type { Project, ThoughtLabArticle } from '../types';
+import { LAB_ARTICLES, LAB_COUNT, projectCover } from '../utils/lab';
 import { CONTAINER } from '../utils/layout';
+import type { Route } from '../utils/routes';
 import BackLink from './BackLink';
 import Contact from './Contact';
+import PageLink from './PageLink';
 
 interface ThoughtLabPageProps {
-  onSelectArticle: (articleId: string) => void;
+  onOpen: (route: Route) => void;
   onBack: () => void;
 }
 
@@ -77,34 +80,58 @@ const ArticleCard: React.FC<{ article: ThoughtLabArticle; onClick: () => void }>
   );
 };
 
-const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onSelectArticle, onBack }) => {
-  const visible = THOUGHT_LAB_DATA.articles.filter((a) => a.status !== 'draft');
+const ProjectCard: React.FC<{ project: Project; onOpen: (route: Route) => void }> = ({ project, onOpen }) => (
+  <PageLink route={{ page: 'project', id: project.slug }} onOpen={onOpen} className="group block">
+    <div className="overflow-hidden rounded-sm bg-wash">
+      <img
+        src={projectCover(project)}
+        alt=""
+        loading="lazy"
+        className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    </div>
+    <p className="mt-4 text-sm text-faint">University project</p>
+    <h3 className="mt-1.5 font-serif text-2xl leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
+      {project.title}
+    </h3>
+    <p className="mt-2 text-[15px] leading-relaxed text-muted">{project.description}</p>
+    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+      Read
+      <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+    </span>
+  </PageLink>
+);
+
+const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onOpen, onBack }) => {
+  const articles = (category: ThoughtLabArticle['category']) =>
+    LAB_ARTICLES.filter((a) => (a.category ?? 'perspective') === category).map((article) => (
+      <ArticleCard key={article.id} article={article} onClick={() => onOpen({ page: 'thought-lab-article', id: article.id })} />
+    ));
+  const projects = (category: Project['category']) =>
+    PROJECTS.filter((p) => p.category === category).map((project) => (
+      <ProjectCard key={project.id} project={project} onOpen={onOpen} />
+    ));
+
   const groups = [
-    {
-      id: 'software',
-      title: 'Open source',
-      blurb: "Software I've designed and released",
-      articles: visible.filter((a) => a.category === 'software'),
-    },
-    {
-      id: 'essays',
-      title: 'Perspectives',
-      blurb: 'Essays and technical deep dives',
-      articles: visible.filter((a) => !a.category || a.category === 'perspective'),
-    },
     {
       id: 'hardware',
       title: 'Built by hand',
-      blurb: "Hardware I've designed, soldered and debugged on the bench",
-      articles: visible.filter((a) => a.category === 'hardware'),
+      blurb: 'Robots and hardware built on the bench, alone or in a team',
+      cards: [...projects('hardware'), ...articles('hardware')],
     },
     {
       id: 'ai',
       title: 'Built with AI',
       blurb: "Robots, games, apps and tools I've built with AI as a collaborator",
-      articles: visible.filter((a) => a.category === 'project'),
+      cards: articles('project'),
     },
-  ].filter((g) => g.articles.length > 0);
+    {
+      id: 'perspectives',
+      title: 'Perspectives',
+      blurb: 'Research, ideas and technical deep dives',
+      cards: [...articles('perspective'), ...projects('perspective')],
+    },
+  ].filter((g) => g.cards.length > 0);
 
   return (
     <>
@@ -112,7 +139,7 @@ const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onSelectArticle, onBack
         <section className={`${CONTAINER} pt-10 pb-12 md:pt-14 md:pb-16`}>
           <BackLink onClick={onBack}>Home</BackLink>
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-            Side projects · {visible.length} entries
+            {LAB_COUNT} entries
           </p>
           <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-ink md:text-7xl">
             Thought Lab
@@ -132,7 +159,7 @@ const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onSelectArticle, onBack
                   }}
                   className="rounded-full border border-rule bg-card px-3.5 py-1.5 text-sm text-muted hover:border-ink hover:text-ink transition-colors"
                 >
-                  {g.title} <span className="text-faint">{g.articles.length}</span>
+                  {g.title} <span className="text-faint">{g.cards.length}</span>
                 </a>
               ))}
             </nav>
@@ -147,9 +174,7 @@ const ThoughtLabPage: React.FC<ThoughtLabPageProps> = ({ onSelectArticle, onBack
                 <p className="text-sm text-muted">{group.blurb}</p>
               </div>
               <div className="grid items-start gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-                {group.articles.map((article) => (
-                  <ArticleCard key={article.id} article={article} onClick={() => onSelectArticle(article.id)} />
-                ))}
+                {group.cards}
               </div>
             </div>
           </section>

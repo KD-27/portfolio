@@ -16,7 +16,7 @@
  * Changes here only go live after running `npm run deploy`.
  */
 
-import type { Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
+import type { OpeningClip, SelectedWork, Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
 import { IS_INDUSTRY } from './audience';
 
 // =========================================
@@ -25,23 +25,21 @@ import { IS_INDUSTRY } from './audience';
 export const SOCIAL_LINKS = {
   email: 'kaveeshadhananjaya2002@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kaveesha-dhananjaya-270531239/',
-  scholar: 'https://scholar.google.com/citations?user=s9AT2TYAAAAJ',
   github: 'https://github.com/KD-27',
   resume: `${import.meta.env.BASE_URL}resume.pdf`
 };
 
 const PHD_HERO = {
   name: "Kaveesha Dhananjaya",
-  title: "Mechatronics Engineer",
   role: "Senior Robotics Engineer",
   affiliation: "Hype Insight Global",
-  interests: ['Motion planning', 'Model predictive control', 'Perception-aware navigation', 'State estimation & SLAM', 'Multi-robot coordination'],
   tagline: "I design, build and control robots, from mechanism to autonomy.",
-  /** The PhD ask, shown under the tagline and in the contact footer */
-  seeking: "Seeking a fully funded PhD in robotics, starting January 2027, building on experience in mechanical design, control and autonomous systems.",
-  intro: "Bridging the gap between mechanical design, electronics, and intelligent software. I turn complex problems into moving solutions.",
-  /** Heading above the `interests` chips in the intro */
-  interestsLabel: 'Research interests',
+  /** Who I am: the first paragraph on the page, so keep it to a few lines */
+  about: "My background is mechatronics. I've built a walking quadruped, a rover that maps and navigates by itself, and a path planner released as a ROS 2 Nav2 plugin. At Hype Insight Global I work on embodied AI for ground robots and drones.",
+  /** Where I'm heading: research interests on the PhD site, working skills on the job site */
+  focus: "I want to work on model predictive control and motion planning for robots that move through, and physically interact with, unstructured environments, with perception and state estimation in the loop.",
+  /** The ask, shown at the end of the intro and in the contact footer */
+  seeking: "Seeking a fully funded PhD in robotics.",
   /** Line under the big `seeking` heading in the contact footer */
   contactNote: 'Also open to research collaborations in robotics, automation and embedded systems.'
 };
@@ -49,20 +47,71 @@ const PHD_HERO = {
 // The job-application build (kd27.dev/robotics/) swaps in this copy; everything else is shared
 const INDUSTRY_HERO: Partial<typeof PHD_HERO> = {
   tagline: "I build robots that map, plan and move, from mechanism to autonomy.",
-  seeking: "Open to robotics and autonomy engineering roles: ROS 2, navigation, motion planning and control.",
-  interestsLabel: 'What I work with',
-  interests: ['ROS 2 & Nav2', 'LiDAR SLAM & navigation', 'Motion planning', 'Kinematics & control', 'C++ & Python', 'micro-ROS & embedded', 'Gazebo simulation'],
+  focus: "I work with ROS 2 and Nav2, LiDAR SLAM, motion planning, kinematics and control, in C++ and Python, down to micro-ROS and embedded firmware.",
+  seeking: "Open to robotics and autonomy engineering roles.",
   contactNote: "I'm happy to talk about full-time robotics roles, from hardware bring-up to autonomy software."
 };
 
 export const HERO_DATA = IS_INDUSTRY ? { ...PHD_HERO, ...INDUSTRY_HERO } : PHD_HERO;
 
-export const ABOUT_DATA = {
-  photo: `${import.meta.env.BASE_URL}my_pic.webp`,
-  bio: `I work across mechanical design, fabrication, control and autonomy. I've built a quadruped with five-bar parallel legs and a ROS2/MicroROS control stack, for which I developed the kinematic model and inverse kinematics. I've also built a six-wheeled rover that maps and navigates with LiDAR SLAM, and designed the Lazy Coulomb Planner, a physics-inspired path planner I released as a ROS 2 Nav2 plugin.
+export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
-I graduated with First Class Honours in Mechatronics Engineering (CGPA 3.91) and now work on embodied AI for ground robots and drones at Hype Insight Global. My work spans the whole stack, from mechanism design and electronics to firmware and ROS nodes.`
-};
+const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
+
+// The silent loops on the first screen, four in a row. With a fifth, the first one turns large and
+// the other four sit beside it. Files: public/home/<file>.mp4, with <file>.webp as its still
+// (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
+export const OPENING_CLIPS: OpeningClip[] = [
+  { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a walking quadruped I led, with my own kinematics and circuit boards' },
+  { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
+  { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
+  { route: { page: 'thought-lab-article', id: 'table-tennis-bots' }, file: 'tennis', caption: 'Table tennis bots under attack, in simulation' },
+];
+
+/*
+ * The four pieces of work featured in the home page's Thought Lab section. `status` says plainly
+ * what state each one is in (Built / Released / Simulated). `clip` plays a silent loop from
+ * public/home instead of a still. Don't feature what OPENING_CLIPS already shows.
+ */
+export const SELECTED_WORK: SelectedWork[] = [
+  {
+    route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' },
+    title: 'Lazy Coulomb Planner',
+    status: 'Released',
+    year: '2026',
+    description: 'A path planner that starts from the straight line to the goal and corrects it only where it hits an obstacle. Open-source ROS 2 Nav2 plugin in C++.',
+    part: 'Solo project, tested on a 1.8 m-tall mobile robot.',
+    image: `${import.meta.env.BASE_URL}home/lcp.svg`,
+  },
+  {
+    route: { page: 'thought-lab-article', id: 'smart-relief-robot' },
+    title: 'Smart Relief Robot',
+    status: 'Built',
+    year: '2026',
+    description: 'Dodges obstacles, picks up a cube and follows 12.8 m of broken line to deliver it, with nobody driving.',
+    part: 'My own design, wiring and firmware. It completed the full 4 m × 4 m arena.',
+    image: `${import.meta.env.BASE_URL}home/relief.webp`,
+    clip: 'relief',
+  },
+  {
+    route: { page: 'project', id: 'rick-and-roll' },
+    title: 'Rick and Roll',
+    status: 'Built',
+    description: 'Sweeps blocks off a table with a spinning hammer, without driving off the edge.',
+    part: 'Won first place in the KDU Sweep the Table contest.',
+    image: `${import.meta.env.BASE_URL}home/rick.webp`,
+    clip: 'rick',
+  },
+  {
+    route: { page: 'thought-lab-article', id: 'gait-imu-monitor' },
+    title: 'Seven-IMU Gait Monitor',
+    status: 'Built',
+    year: '2026',
+    description: 'Seven sensors strapped to my legs and back learn how I normally walk, then flag what changed and when.',
+    part: 'On a test walk it found the stiff knee without being told.',
+    image: `${import.meta.env.BASE_URL}thought_lab/gait_imu/kit.webp`,
+  },
+];
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
@@ -130,6 +179,7 @@ export const PROJECTS: Project[] = [
   {
     id: '1',
     slug: 'elissa',
+    category: 'hardware',
     title: 'Elissa 1.0: Quadruped Inspection Robot',
     description: 'A quadruped robot with five-bar parallel leg mechanism for inspection in human-inaccessible and hazardous environments.',
     longDescription: `Elissa 1.0 addresses the challenge of inspecting environments too dangerous or confined for humans—industrial facilities, tunnels, disaster zones, and hazardous infrastructure. Traditional inspection methods risk human safety or rely on wheeled robots that struggle with obstacles and uneven surfaces.
@@ -285,6 +335,7 @@ export const PROJECTS: Project[] = [
   {
     id: '2',
     slug: 'mars-rover',
+    category: 'hardware',
     title: 'Mars Rover-Inspired Six-Wheeled Robot for Mapping & Navigation',
     description: 'A six-wheeled robot with LiDAR-based SLAM for autonomous mapping and navigation in complex environments.',
     longDescription: `Modern industrial facilities, warehouses, and complex indoor spaces present significant challenges for autonomous robots—dynamic obstacles, changing layouts, and intricate pathways demand systems that can accurately map and navigate without human intervention.
@@ -375,6 +426,7 @@ export const PROJECTS: Project[] = [
   {
     id: '3',
     slug: 'rick-and-roll',
+    category: 'hardware',
     title: 'Rick and Roll: Sweep the Table Robot',
     description: 'Award-winning autonomous wheeled robot that clears objects from an arena using a rotating hammer mechanism.',
     longDescription: `Rick and Roll was built for the KDU Faculty of Engineering "Sweep the Table Robot Contest"—a competition where robots autonomously push objects off a rectangular arena, scored on both speed and clearance rate.
@@ -399,6 +451,7 @@ export const PROJECTS: Project[] = [
   {
     id: '4',
     slug: 'cad-prediction',
+    category: 'perspective',
     title: 'Coronary Artery Disease Prediction Using ANN',
     description: 'A neural network that predicts coronary artery disease from clinical data, with 89.7% accuracy on 87 validation samples.',
     longDescription: `Coronary Artery Disease (CAD) remains a leading cause of death worldwide, often developing silently until a critical event occurs. Early detection significantly improves outcomes, but traditional diagnostic methods can be invasive, expensive, or require specialized equipment not available in all clinical settings.
@@ -467,6 +520,7 @@ export const PROJECTS: Project[] = [
   {
     id: '5',
     slug: 'automated-clothesline',
+    category: 'hardware',
     title: 'Automated Clothesline System',
     description: 'A clothesline that senses rain or nightfall and pulls the clothes under a shelter on its own, with a switch and a phone app as overrides.',
     longDescription: `Clothes hung outside to dry get caught by sudden rain or are left out after dark, and someone has to be home to bring them in. This four-person, third-year project at KDU built a clothesline that does it by itself.
@@ -542,26 +596,27 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
     id: 'p4',
     title: 'FusionGrasp: A Modular Framework for Integrating Heterogeneous 6D Grasp Planners for Multimodal Cluttered Sorting',
-    abstract: 'Cluttered waste sorting involves an open-ended mix of heterogeneous contaminants with diverse physical properties, requiring complementary grasping capabilities. Multimodal grasping addresses this diversity by integrating complementary grasping modalities; however, independently trained grasp planners produce confidence scores with different numerical scales and grasp-quality representations, making direct cross-modal comparison unreliable. This paper presents FusionGrasp, a modular framework for integrating independently trained 6D grasp planners for multimodal cluttered sorting without retraining or labelled grasp outcomes. A post-training quantile-based confidence harmonisation layer is introduced to compare grasp candidates according to their relative standing within planner-specific confidence distributions while preserving their original rankings. Real-world 6D grasping experiments achieved an overall grasp success rate of 74.53%, exceeding both constituent single-modality baselines and demonstrating the effectiveness of FusionGrasp for integrating complementary grasping modalities in cluttered waste sorting.',
-    image: `${import.meta.env.BASE_URL}research_papers/FusionGrasp_paper.webp`,
-    link: '#',
+    abstract: 'Cluttered waste sorting involves an open-ended mix of heterogeneous contaminants with diverse physical properties, requiring complementary grasping capabilities. Multimodal grasping addresses this diversity by integrating complementary grasping modalities; however, independently trained grasp planners produce confidence scores with different numerical scales and grasp-quality representations, making direct cross-modal comparison unreliable. This paper presents FusionGrasp, a modular framework for integrating independently trained 6D grasp planners for multimodal cluttered sorting without retraining or labelled grasp outcomes. A post-training quantile-based confidence harmonisation layer is introduced to compare grasp candidates according to their relative standing within planner-specific confidence distributions while preserving their original rankings. Real-world 6D grasping experiments achieved an overall grasp success rate of 81.90%, exceeding both constituent single-modality baselines and demonstrating the effectiveness of FusionGrasp for integrating complementary grasping modalities in cluttered waste sorting.',
+    image: `${import.meta.env.BASE_URL}research_papers/fusiongrasp_figure.webp`,
+    link: FUSIONGRASP_PDF,
     publisher: 'Australasian Conference on Robotics and Automation (ACRA)',
     venue: 'ACRA',
-    authors: ['M. Thilakarathna', 'G. K. Dhananjaya', 'A. Wijesinghe', 'M. Vaszilijevics', 'E. Hood', 'D. Herath'],
+    authors: ['M. Thilakarathna', 'G. K. Dhananjaya', 'A. Wijesinghe', 'M. Vasziljevics', 'E. Hood', 'D. Herath'],
     contribution: 'Second author: wrote the paper.',
-    date: 'Accepted',
+    date: '2026',
     summary: {
       problem: 'Grasp planners trained on different sensing modalities score grasps on scales that cannot be compared.',
       built: 'A quantile-based harmonisation layer that fuses 6D grasp planners without retraining or labelled data.',
-      result: '74.53% grasp success on a real UR10, higher than either single-modality baseline.'
+      result: '81.90% grasp success on a real UR10, higher than either single-modality baseline.'
     },
+    highlight: { value: '81.90%', label: 'grasp success on a real UR10 arm, over 20 percentage points above parallel or suction grasping alone' },
     tags: ['Multimodal Grasping', '6D Grasp Planning', 'Waste Sorting']
   },
   {
     id: 'p1',
     title: 'Design and Development of a Five-Bar Parallel-Leg Quadruped Robot for Inspection in Structured Human-Inaccessible Environments',
     abstract: 'Quadruped robot platforms are attractive for inspection in human-inaccessible environments, but many focus on complex and dynamic locomotion with control rather than simple and reliable operation in structured environments. The aim of this study is to understand whether such a quadruped robot can be used as a practical inspection platform that can offer computationally efficient control and stable locomotion on flat terrains. To accomplish this goal, a 2.6 kg quadruped with five-bar parallel legs was designed, structurally verified by finite element analysis, and built from low-cost components (approximately US$600 in total). A closed-form, non-iterative inverse kinematics solution based on circle-circle intersection was implemented on the onboard computer. Ten foot trajectories were compared using an IMU-based stability score; the trajectories differed significantly (one-way ANOVA, p = 0.03), with Types 1, 3 and 8 forming the most stable group. Experimental testing showed that the robot could reach a linear velocity of about 20 cm/s and a rotational velocity of about 30°/s on flat ground, with joint targets computed in real time. The results indicate that the proposed parallel-leg quadruped is a feasible low-cost platform for inspection-oriented locomotion in structured, human-inaccessible spaces.',
-    image: `${import.meta.env.BASE_URL}research_papers/Quadruped_Robot.webp`,
+    image: `${import.meta.env.BASE_URL}research_papers/quadruped_figure.webp`,
     link: '#',
     publisher: 'International Journal of Intelligent Robotics and Applications (Springer Nature)',
     venue: 'IJIRA',
@@ -580,7 +635,7 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     id: 'p2',
     title: 'Prediction of Coronary Artery Disease Using Artificial Neural Network',
     abstract: 'Machine learning techniques offer powerful tools for early prediction and diagnosis of Coronary Artery Disease (CAD), a major cause of global mortality, by analyzing complex medical data to recognize patterns that conventional methods might miss, potentially leading to timely interventions and reduced death rates. The objective of this study is to model an Artificial Neural Network for CAD diagnosis, achieving an accuracy of roughly 90%. The Synthetic Minority Over-sampling Technique was employed to address the problem of data imbalance. Leveraging the expertise of a cardiologist, we tuned the feature search to include key clinical characteristics only, such as basic demographics, clinical history, and diagnostic test results. This approach made the interpretations more feasible, and at the same time, improved the predictive efficiency of the model. Optimized tuning of the hyper parameters was done while designing the Artificial Neural Network and the use of dropout layers as an anti- over-fitting technique and batch normalization technique for stabilizing the training phase. To support the created model cross validation at a lower level named stratified k-fold cross validation was done. The model was accurate and reliable compared to conventional machine learning methods. Moreover, it was beneficial to combine clinical knowledge in qualitative feature reduction with the presented technical approach because it led to a more clinically pertinent and accurate model.',
-    image: `${import.meta.env.BASE_URL}research_papers/CAD_Diagnosis.webp`,
+    image: `${import.meta.env.BASE_URL}research_papers/cad_figure.webp`,
     link: 'https://doi.org/10.64701/irc2024/345/8770',
     publisher: 'KDU 17th International Research Conference, oral presentation',
     venue: 'KDU IRC',
@@ -598,7 +653,7 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     id: 'p3',
     title: 'Development of an Automated Clothesline System',
     abstract: 'This presents the design, fabrication, and integration of various sensors and actuators to solve the problem of drying clothes outside. This design mainly aimed to overcome challenges related to unexpected rain, getting clothes in when it’s dark, and remote controlling capabilities. Traditionally, the method of drying clothes outdoors requires manpower, to put the clothes and to get them in. This causes various inconveniences to people. The proposed system addresses many of those concerns and gives positive feedback. By detecting the change in weather and darkness, this system will automatically shelter the clothes in a sheltered area ensuring the clothes are dry and undamaged. In addition, this system possesses the ability to control remotely and manually making it user-friendly. Additionally, this will help positively with domestic chores and demonstrate the advantages of using technology to overcome day-to-day activities. Further, this paper explains the detailed methodology, conceptual designs, and results.',
-    image: `${import.meta.env.BASE_URL}research_papers/Automated_Clothesline.webp`,
+    image: `${import.meta.env.BASE_URL}projects/ID5/clothesline_photo.webp`,
     link: 'https://ir.kdu.ac.lk/handle/345/7491',
     publisher: 'KDU 16th International Research Conference, poster presentation',
     venue: 'KDU IRC',
@@ -618,19 +673,19 @@ export const SKILLS: SkillCategory[] = [
     title: 'Mechanical Design',
     usedIn: ['Elissa 1.0 quadruped', 'Mars rover'],
     icon: 'PenTool',
-    skills: ['SolidWorks', 'Fusion 360', 'ANSYS', 'MATLAB/Simulink']
+    skills: ['SolidWorks', 'Fusion 360', 'FreeCAD with CalculiX', 'ANSYS', 'MATLAB/Simulink']
   },
   {
     title: 'PCB & Electronics',
     icon: 'Layers',
     context: 'KiCad and EasyEDA for small boards: buck converters, servo power distribution and LED chasers. Proteus and LTspice from university coursework.',
-    skills: ['KiCad', 'EasyEDA', 'Proteus', 'LTspice']
+    skills: ['KiCad', 'EasyEDA', 'FEMM', 'Proteus', 'LTspice']
   },
   {
     title: 'Robotics',
     usedIn: ['Lazy Coulomb Planner (C++, Nav2)', 'Elissa 1.0 quadruped', 'Mars rover'],
     icon: 'Bot',
-    skills: ['ROS2', 'Gazebo Simulation', 'Kinematic Modeling', 'SLAM/Navigation']
+    skills: ['ROS 2', 'Gazebo', 'MuJoCo', 'Kinematic Modeling']
   },
   {
     title: 'Programming & AI',
@@ -653,13 +708,14 @@ export const SKILLS: SkillCategory[] = [
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    title: 'BSc (Hons) Mechatronics Engineering',
+    title: 'BSc (Hons) Mechatronics Engineering | KDU',
+    highlight: true,
     year: 'Aug 2021 – Jul 2025',
     description: 'Graduated from General Sir John Kotelawala Defence University with First Class Honours (CGPA 3.91), and received the award for Best Academic Performance in Mechatronics Engineering.',
     image: ''
   },
   {
-    title: 'Autonomation Engineer | Intern',
+    title: 'Autonomation Engineer (Intern) | MAS Intimates',
     year: 'Oct 2023 – Mar 2024',
     description: 'Developed self-driven sewing machines and designed autonomous pipeline systems at Autonomation Lab, MAS Intimates, Ratmalana.',
     image: ''
@@ -677,13 +733,14 @@ export const PROCESS_STEPS: ProcessStep[] = [
     image: ''
   },
   {
-    title: 'Product Development Engineer',
+    title: 'Product Development Engineer | MAS Intimates',
     year: 'Apr 2025 – Aug 2025',
     description: 'Fabricated and developed mechanical systems to improve process efficiency, and researched new technologies for product development at Innovation, MAS Intimates, Biyagama.',
     image: ''
   },
   {
-    title: 'Senior Robotics Engineer',
+    title: 'Senior Robotics Engineer | Hype Insight Global',
+    highlight: true,
     year: 'Sep 2025 –',
     description: "Part of a cross-functional team building embodied AI at Hype Insight Global. Our stack runs on a four-wheel ground robot, already built and deployed at events in Sri Lanka, and on a drone now in fabrication. I've also built several IoT products.",
     image: ''
@@ -781,7 +838,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const THOUGHT_LAB_DATA: ThoughtLabData = {
   pageTitle: 'THOUGHT LAB',
   pageSubtitle: '// PERSPECTIVES & PROJECTS ON ROBOTICS, AI & INTELLIGENT SYSTEMS',
-  introduction: `This is my personal space for thinking out loud and building things at the intersection of robotics and AI. It covers software I've designed and released, hardware I've built by hand, and tools I've built with AI as a collaborator, each written up with what worked and what didn't.`,
+  introduction: `This is where I collect what I build: robots and research projects, software I've released, hardware I've made by hand, and things I've built with AI as a collaborator. Each one is written up with what worked and what didn't.`,
   ctaTitle: 'THOUGHT LAB',
   ctaSubtitle: 'Explore my perspectives and AI-built projects',
   articles: [
@@ -793,7 +850,7 @@ export const THOUGHT_LAB_DATA: ThoughtLabData = {
       title: 'Lazy Coulomb Planner',
       subtitle: 'Core ideology and mathematical foundation of a physics-inspired path planner',
       icon: 'Cpu',
-      category: 'software',
+      category: 'perspective',
       coverImage: `${import.meta.env.BASE_URL}thought_lab/lcp/Coverpage.webp`,
       introduction: "The Lazy Coulomb Planner (LCP) treats navigation as a correction problem, not a search problem: start with a straight line from start to goal, and apply localized, physics-inspired corrections only where the path actually collides with an obstacle. Inspired by the repulsion between like charges in Coulomb's Law, LCP aims for cheap, interpretable path planning in open environments — implemented both as a JavaScript visualization and as a full ROS 2 Nav2 global planner plugin.",
       tags: ['Path Planning', 'Physics-Inspired Robotics', 'ROS2 Nav2', 'Autonomous Navigation'],

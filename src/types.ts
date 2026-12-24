@@ -1,7 +1,33 @@
+import type { Route } from './utils/routes';
+
+/** A silent loop on the first screen */
+export interface OpeningClip {
+  route: Route;
+  file: string;
+  caption: string;
+}
+
+/** A featured piece of work on the home page, whichever part of the site its write-up lives in */
+export interface SelectedWork {
+  route: Route;
+  title: string;
+  /** What state it is really in */
+  status: 'Built' | 'Released' | 'Simulated';
+  year?: string;
+  description: string;
+  /** What I did, or how it was made */
+  part: string;
+  image: string;
+  /** Plays public/home/<clip>.mp4 as a silent loop, with `image` as its still */
+  clip?: string;
+}
+
 export interface Project {
   id: string;
   /** Used in the page link: #projects/<slug> */
   slug: string;
+  /** Its group in the Thought Lab: 'hardware' = Built by hand, 'perspective' = Perspectives */
+  category: 'hardware' | 'perspective';
   title: string;
   description: string;
   longDescription?: string;
@@ -30,12 +56,15 @@ export interface ProcessStep {
   description: string;
   year: string;
   image: string;
+  /** Description always shown on the home page; the others open with "Show details" */
+  highlight?: boolean;
 }
 
 export interface ResearchPaper {
   id: string;
   title: string;
   abstract: string;
+  /** A real figure or photo from the work, not a picture of the first page */
   image: string;
   link: string;
   publisher: string;
@@ -54,6 +83,8 @@ export interface ResearchPaper {
     result?: string;
     limitation?: string;
   };
+  /** The one number worth stopping for. Shown on the lead paper, the first in the list */
+  highlight?: { value: string; label: string };
   tags: string[];
 }
 
@@ -178,7 +209,7 @@ export interface ThoughtLabArticle {
   publishedDate?: string;
   readTime?: string;
   /** 'perspective' = written essays/analysis (default). 'hardware' = physical builds. 'project' = built AI projects/apps. */
-  category?: 'perspective' | 'software' | 'hardware' | 'project';
+  category?: 'perspective' | 'hardware' | 'project';
 }
 
 export interface ThoughtLabData {

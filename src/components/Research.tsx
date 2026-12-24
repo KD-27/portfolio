@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { OWN_NAME, RESEARCH_PAPERS } from '../constants';
 import type { ResearchPaper } from '../types';
 import Section from './Section';
 
 const isUnderReview = (date: string) => date.toLowerCase() === 'under review';
 const isAccepted = (date: string) => date.toLowerCase() === 'accepted';
+const hasLink = (paper: ResearchPaper) => Boolean(paper.link) && paper.link !== '#';
 
 const SUMMARY_ROWS = [
   ['problem', 'Problem'],
@@ -15,7 +16,7 @@ const SUMMARY_ROWS = [
 ] as const;
 
 const Authors: React.FC<{ authors: string[] }> = ({ authors }) => (
-  <p className="mt-2 text-sm text-muted">
+  <p className="mt-1.5 text-sm text-muted">
     {authors.map((name, i) => (
       <React.Fragment key={name}>
         {i > 0 && (name === 'et al.' ? ' ' : ', ')}
@@ -25,149 +26,142 @@ const Authors: React.FC<{ authors: string[] }> = ({ authors }) => (
   </p>
 );
 
-const PaperRow: React.FC<{ paper: ResearchPaper }> = ({ paper }) => {
-  const [showAbstract, setShowAbstract] = useState(false);
-  const pending = isUnderReview(paper.date);
-  const hasLink = paper.link && paper.link !== '#';
-  const abstractId = `abstract-${paper.id}`;
+const PaperLinks: React.FC<{ paper: ResearchPaper; open: boolean; onToggle: () => void }> = ({ paper, open, onToggle }) => (
+  <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium">
+    {hasLink(paper) && (
+      <a
+        href={paper.link}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-0.5 text-accent underline-offset-4 hover:underline"
+      >
+        Paper <ArrowUpRight size={14} />
+      </a>
+    )}
+    <button
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls={`paper-${paper.id}`}
+      className="inline-flex items-center gap-1 text-muted transition-colors hover:text-ink"
+    >
+      Summary and abstract
+      <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+    </button>
+  </div>
+);
 
-  const cover = (
-    <div className="overflow-hidden rounded-sm border border-rule bg-white shadow-sm">
-      <img
-        src={paper.image}
-        alt=""
-        loading="lazy"
-        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-      />
-    </div>
+const Title: React.FC<{ paper: ResearchPaper }> = ({ paper }) =>
+  hasLink(paper) ? (
+    <a href={paper.link} target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">
+      {paper.title}
+    </a>
+  ) : (
+    paper.title
   );
 
-  const thumb = (
-    <img
-      src={paper.image}
-      alt=""
-      loading="lazy"
-      className="aspect-[3/4] w-[72px] rounded-sm border border-rule bg-white object-cover object-top shadow-sm"
-    />
-  );
+const Status: React.FC<{ date: string }> = ({ date }) => (
+  <span className={`font-medium ${isUnderReview(date) ? 'text-warn' : 'text-ok'}`}>
+    {isUnderReview(date) ? 'under review' : isAccepted(date) ? 'accepted' : date}
+  </span>
+);
 
-  return (
-    <li className="grid gap-5 py-8 first:pt-0 sm:grid-cols-[1fr_220px] sm:gap-x-10 sm:gap-y-6 sm:py-10 lg:grid-cols-[1fr_300px]">
-      <div className="min-w-0">
-        <div className="flex items-start gap-4">
-          <div className="min-w-0 flex-1">
-            <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <span
-                className={`inline-flex items-center gap-1.5 font-medium ${pending ? 'text-warn' : 'text-ok'}`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${pending ? 'bg-warn' : 'bg-ok'}`} />
-                {pending ? 'Under review' : isAccepted(paper.date) ? 'Accepted' : paper.date}
-              </span>
-              <span className="text-rule">/</span>
-              <span className="font-mono text-xs uppercase tracking-wider text-faint">{paper.venue}</span>
-            </div>
+const Venue: React.FC<{ paper: ResearchPaper }> = ({ paper }) => (
+  <p className="mt-1 text-sm text-muted">
+    <span className="italic">{paper.publisher}</span>, <Status date={paper.date} />
+  </p>
+);
 
-            <h3 className="font-serif text-xl leading-snug text-ink md:text-[1.4rem]">{paper.title}</h3>
-            <Authors authors={paper.authors} />
-            <p className="mt-1 text-sm italic text-muted">{paper.publisher}</p>
-            <p className="mt-2 text-sm text-ink">{paper.contribution}</p>
-          </div>
-
-          {/* Phones: small first-page preview beside the title (the big one is hidden below sm) */}
-          {hasLink ? (
-            <a href={paper.link} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="flex-shrink-0 sm:hidden">
-              {thumb}
-            </a>
-          ) : (
-            <div className="flex-shrink-0 sm:hidden">{thumb}</div>
-          )}
-        </div>
-
-        <dl className="mt-4 grid max-w-2xl grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
-          {SUMMARY_ROWS.map(([key, label]) =>
-            paper.summary[key] ? (
-              <React.Fragment key={key}>
-                <dt className="font-mono text-[11px] uppercase leading-5 tracking-wider text-faint">{label}</dt>
-                <dd className="leading-5 text-muted">{paper.summary[key]}</dd>
-              </React.Fragment>
-            ) : null
-          )}
-        </dl>
-
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <button
-            onClick={() => setShowAbstract(!showAbstract)}
-            aria-expanded={showAbstract}
-            aria-controls={abstractId}
-            className="font-medium text-ink underline decoration-rule underline-offset-4 hover:decoration-accent"
-          >
-            {showAbstract ? 'Hide abstract' : 'Abstract'}
-          </button>
-          {hasLink && (
-            <a
-              href={paper.link}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-0.5 font-medium text-accent hover:underline underline-offset-4"
-            >
-              View paper <ArrowUpRight size={14} />
-            </a>
-          )}
-          {/* Phones only: from sm up the keywords sit under the cover */}
-          <span className="text-faint sm:hidden">{paper.tags.join(' · ')}</span>
-        </div>
+// Hidden rather than left out, so the text is still in the page for search engines
+// `full` adds the authors, venue and contribution that the small columns leave out
+const Details: React.FC<{ paper: ResearchPaper; open: boolean; full?: boolean; className?: string }> = ({ paper, open, full, className = '' }) => (
+  <div id={`paper-${paper.id}`} hidden={!open} className={`border-l-2 border-rule pl-4 ${className}`}>
+    {full && (
+      <div className="mb-4">
+        <p className="font-serif text-lg leading-snug text-ink">{paper.title}</p>
+        <Authors authors={paper.authors} />
+        <Venue paper={paper} />
+        <p className="mt-2 text-sm text-ink">{paper.contribution}</p>
       </div>
-
-      <div className="hidden sm:block">
-        {hasLink ? (
-          <a href={paper.link} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="group block">
-            {cover}
-          </a>
-        ) : (
-          cover
-        )}
-        <p className="mt-5 font-mono text-[11px] uppercase tracking-wider text-faint">Keywords</p>
-        <ul className="mt-2 flex flex-col items-start gap-1.5">
-          {paper.tags.map((tag) => (
-            <li key={tag} className="rounded-full border border-rule bg-card px-3 py-0.5 text-sm text-muted">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Full width under both the text and the cover */}
-      {showAbstract && (
-        <p id={abstractId} className="border-l-2 border-accent/40 pl-4 text-justify hyphens-auto text-[15px] leading-relaxed text-muted sm:col-span-2">
-          {paper.abstract}
-        </p>
+    )}
+    <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
+      {SUMMARY_ROWS.map(([key, label]) =>
+        paper.summary[key] ? (
+          <React.Fragment key={key}>
+            <dt className="font-mono text-[11px] uppercase leading-5 tracking-wider text-faint">{label}</dt>
+            <dd className="leading-5 text-ink">{paper.summary[key]}</dd>
+          </React.Fragment>
+        ) : null
       )}
-    </li>
-  );
-};
+    </dl>
+    <p className="mt-4 text-[15px] leading-relaxed text-muted">{paper.abstract}</p>
+  </div>
+);
 
+const FIGURE = 'w-full rounded-sm border border-rule bg-white object-cover';
+
+const underReview = RESEARCH_PAPERS.filter((p) => isUnderReview(p.date)).length;
+const accepted = RESEARCH_PAPERS.filter((p) => isAccepted(p.date)).length;
+const COUNTS = ([
+  [RESEARCH_PAPERS.length - underReview - accepted, 'published'],
+  [accepted, 'accepted'],
+  [underReview, 'under review'],
+] as const)
+  .filter(([n]) => n > 0)
+  .map(([n, label]) => `${n} ${label}`)
+  .join(', ');
+
+const [LEAD, ...OTHERS] = RESEARCH_PAPERS;
+
+// The latest paper leads, with a large figure and its headline result. The others share a row of
+// columns below it. One summary is open at a time.
 const Research: React.FC = () => {
-  const underReview = RESEARCH_PAPERS.filter((p) => isUnderReview(p.date)).length;
-  const accepted = RESEARCH_PAPERS.filter((p) => isAccepted(p.date)).length;
-  const counts = [
-    [RESEARCH_PAPERS.length - underReview - accepted, 'published'],
-    [accepted, 'accepted'],
-    [underReview, 'under review'],
-  ] as const;
+  const [openId, setOpenId] = useState<string | null>(null);
+  const linksFor = (paper: ResearchPaper) => ({
+    paper,
+    open: openId === paper.id,
+    onToggle: () => setOpenId(openId === paper.id ? null : paper.id),
+  });
 
   return (
-    <Section id="research" label="Research" title="Publications">
-      <p className="-mt-6 mb-8 md:mb-10 text-sm text-muted">
-        {counts
-          .filter(([n]) => n > 0)
-          .map(([n, label]) => `${n} ${label}`)
-          .join(' · ')}
-      </p>
-      <ol className="divide-y divide-rule">
-        {RESEARCH_PAPERS.map((paper) => (
-          <PaperRow key={paper.id} paper={paper} />
+    <Section id="research" title="Publications" action={COUNTS} wide>
+      <article>
+        <div className="grid gap-5 sm:grid-cols-[5fr_7fr] sm:gap-8">
+          <img src={LEAD.image} alt="" loading="lazy" className={`aspect-[4/3] ${FIGURE}`} />
+          <div className="min-w-0">
+            <h3 className="font-serif text-2xl leading-snug text-ink"><Title paper={LEAD} /></h3>
+            <Authors authors={LEAD.authors} />
+            <Venue paper={LEAD} />
+            {LEAD.highlight && (
+              <p className="mt-4 flex items-center gap-3 border-l-2 border-accent pl-3 text-sm leading-snug text-muted">
+                <span className="flex-shrink-0 font-serif text-3xl leading-none text-accent">{LEAD.highlight.value}</span>
+                {LEAD.highlight.label}
+              </p>
+            )}
+            <p className="mt-4 text-sm text-ink">{LEAD.contribution}</p>
+            <PaperLinks {...linksFor(LEAD)} />
+          </div>
+        </div>
+        <Details paper={LEAD} open={openId === LEAD.id} className="mt-6" />
+      </article>
+
+      <div className="mt-8 grid gap-x-7 gap-y-8 border-t border-rule pt-7 sm:grid-cols-3">
+        {OTHERS.map((paper) => (
+          <React.Fragment key={paper.id}>
+            <article className="grid min-w-0 grid-cols-[7rem_1fr] content-start gap-4 sm:block">
+              <img src={paper.image} alt="" loading="lazy" className={`aspect-[4/3] max-sm:object-contain sm:aspect-[5/2] ${FIGURE}`} />
+              <div>
+                <h3 className="font-serif text-[17px] leading-snug text-ink sm:mt-3"><Title paper={paper} /></h3>
+                <p className="mt-1 text-sm text-muted">
+                  {paper.contribution.split(':')[0]}, {paper.venue} <Status date={paper.date} />
+                </p>
+                <PaperLinks {...linksFor(paper)} />
+              </div>
+            </article>
+            {/* On a phone it opens under its own paper; beside the columns it takes the full width below */}
+            <Details paper={paper} open={openId === paper.id} full className="sm:order-last sm:col-span-3" />
+          </React.Fragment>
         ))}
-      </ol>
+      </div>
     </Section>
   );
 };

@@ -9,9 +9,8 @@ import EmailLink from './EmailLink';
 interface HeaderProps {
   onHome: () => void;
   onSection: (sectionId: string) => void;
-  onWriting: () => void;
-  /** Highlights "Side projects" while the Thought Lab pages are open */
-  writingActive?: boolean;
+  /** Highlights "Thought Lab" while its pages are open */
+  labActive?: boolean;
 }
 
 type Theme = 'light' | 'dark';
@@ -40,7 +39,7 @@ const useTheme = () => {
   return { theme, toggle };
 };
 
-const Header: React.FC<HeaderProps> = ({ onHome, onSection, onWriting, writingActive = false }) => {
+const Header: React.FC<HeaderProps> = ({ onHome, onSection, labActive = false }) => {
   const [open, setOpen] = useState(false);
   const { theme, toggle } = useTheme();
 
@@ -79,11 +78,11 @@ const Header: React.FC<HeaderProps> = ({ onHome, onSection, onWriting, writingAc
   }, [open]);
 
   // Same order as the home page sections (see SECTION_ORDER), then Contact
-  const navLabels: Partial<Record<HomeSection, string>> = { research: 'Research', projects: 'Projects', writing: 'Side projects', experience: 'Experience' };
+  const navLabels: Partial<Record<HomeSection, string>> = { research: 'Research', lab: 'Thought Lab', experience: 'Experience' };
   const mobileItems = [
     ...SECTION_ORDER.filter((id) => navLabels[id]).map((id) => ({
       label: navLabels[id] as string,
-      onClick: id === 'writing' ? onWriting : () => onSection(id),
+      onClick: () => onSection(id),
     })),
     { label: 'Contact', onClick: () => onSection('contact') },
   ];
@@ -122,7 +121,7 @@ const Header: React.FC<HeaderProps> = ({ onHome, onSection, onWriting, writingAc
               <button
                 key={item.label}
                 onClick={go(item.onClick)}
-                className={item.label === 'Side projects' && writingActive ? 'text-sm text-ink underline decoration-accent decoration-2 underline-offset-[6px]' : linkClass}
+                className={item.label === 'Thought Lab' && labActive ? 'text-sm text-ink underline decoration-accent decoration-2 underline-offset-[6px]' : linkClass}
               >
                 {item.label}
               </button>
@@ -178,7 +177,7 @@ const Header: React.FC<HeaderProps> = ({ onHome, onSection, onWriting, writingAc
 
         <ul className="flex-1 overflow-y-auto px-5 py-4">
           {mobileItems.map((item, i) => {
-            const active = item.label === 'Side projects' && writingActive;
+            const active = item.label === 'Thought Lab' && labActive;
             return (
               <li
                 key={item.label}

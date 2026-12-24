@@ -79,7 +79,7 @@ export const metaFor = ({ page, id }: Route): PageMeta | null => {
     case 'thought-lab':
       return {
         title: `Thought Lab | ${HERO_DATA.name}`,
-        description: "Side projects: software I've released, hardware I've built by hand, and tools I've built with AI, each written up with what worked and what didn't.",
+        description: "Robots and research projects, software I've released, hardware I've built by hand, and things I've built with AI, each written up with what worked and what didn't.",
       };
     case 'thought-lab-article': {
       const article = THOUGHT_LAB_DATA.articles.find((a) => a.id === id && a.status !== 'draft');

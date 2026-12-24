@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import Header from './components/Header';
 import Intro from './components/Intro';
 import Research from './components/Research';
-import Projects from './components/Projects';
-import Writing from './components/Writing';
+import ThoughtLab from './components/ThoughtLab';
 import Experience from './components/Experience';
 import Honours from './components/Honours';
 import Skills from './components/Skills';
@@ -32,10 +31,11 @@ const App: React.FC = () => {
     window.scrollTo(0, 0);
   };
 
-  const navigateToHonours = () => {
-    setCurrentPage('honours');
-    setSelectedArticleId(null);
-    window.history.pushState(null, '', pathFor({ page: 'honours', id: null }));
+  // Links on the home page can lead to any page
+  const openRoute = (route: Route) => {
+    setCurrentPage(route.page);
+    setSelectedArticleId(route.id);
+    window.history.pushState(null, '', pathFor(route));
     window.scrollTo(0, 0);
   };
 
@@ -98,20 +98,19 @@ const App: React.FC = () => {
   // Order comes from SECTION_ORDER: research-first on the PhD site, projects-first on the job site
   const homeSections: Record<HomeSection, React.ReactNode> = {
     research: <Research />,
-    projects: <Projects onOpenProject={navigateToProject} />,
-    writing: <Writing onOpenLab={navigateToThoughtLab} />,
+    lab: <ThoughtLab onOpen={openRoute} />,
     experience: <Experience />,
-    honours: <Honours onOpenAll={navigateToHonours} />,
+    honours: <Honours onOpen={openRoute} />,
     skills: <Skills />,
   };
 
   const renderPage = () => {
     switch (currentPage) {
       case 'thought-lab':
-        return <ThoughtLabPage onSelectArticle={navigateToArticle} onBack={() => navigateToSection('writing')} />;
+        return <ThoughtLabPage onOpen={openRoute} onBack={() => navigateToSection('lab')} />;
       case 'project':
         return selectedArticleId ? (
-          <ProjectPage slug={selectedArticleId} onBack={() => navigateToSection('projects')} onSelectProject={navigateToProject} />
+          <ProjectPage slug={selectedArticleId} onBack={navigateToThoughtLab} onSelectProject={navigateToProject} />
         ) : null;
       case 'honours':
         return <HonoursPage onBack={() => navigateToSection('honours')} />;
@@ -128,10 +127,10 @@ const App: React.FC = () => {
         return (
           <>
             <main>
-              <Intro />
+              <Intro onOpen={openRoute} />
               {SECTION_ORDER.map((id) => <React.Fragment key={id}>{homeSections[id]}</React.Fragment>)}
             </main>
-            <Contact />
+            <Contact plain />
           </>
         );
     }
@@ -142,8 +141,7 @@ const App: React.FC = () => {
       <Header
         onHome={navigateToHome}
         onSection={navigateToSection}
-        onWriting={() => navigateToSection('writing')}
-        writingActive={currentPage === 'thought-lab' || currentPage === 'thought-lab-article'}
+        labActive={currentPage === 'thought-lab' || currentPage === 'thought-lab-article' || currentPage === 'project'}
       />
       <Suspense fallback={<PageLoading />}>{renderPage()}</Suspense>
     </div>
