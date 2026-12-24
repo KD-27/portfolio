@@ -5,7 +5,6 @@ import { CONTAINER } from '../utils/layout';
 import CopyEmail from './CopyEmail';
 
 const LINKS = [
-  { label: 'Google Scholar', href: SOCIAL_LINKS.scholar },
   { label: 'GitHub', href: SOCIAL_LINKS.github },
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
 ];

@@ -65,6 +65,7 @@ export interface ResearchPaper {
   id: string;
   title: string;
   abstract: string;
+  /** A real figure or photo from the work, not a picture of the first page */
   image: string;
   link: string;
   publisher: string;
@@ -83,6 +84,8 @@ export interface ResearchPaper {
     result?: string;
     limitation?: string;
   };
+  /** The one number worth stopping for. Papers with one are shown large; the rest are listed smaller */
+  highlight?: { value: string; label: string };
   tags: string[];
 }
 

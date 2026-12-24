@@ -25,7 +25,6 @@ import { IS_INDUSTRY } from './audience';
 export const SOCIAL_LINKS = {
   email: 'kaveeshadhananjaya2002@gmail.com',
   linkedin: 'https://www.linkedin.com/in/kaveesha-dhananjaya-270531239/',
-  scholar: 'https://scholar.google.com/citations?user=s9AT2TYAAAAJ',
   github: 'https://github.com/KD-27',
   resume: `${import.meta.env.BASE_URL}resume.pdf`
 };
@@ -59,12 +58,12 @@ export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
 
-// Short dated list under the intro, newest first. Keep about four; drop the oldest when adding one.
+// Short dated strip under the intro, newest first. Four fit in a row, so drop the oldest when adding one.
 export const NEWS: NewsItem[] = [
-  { date: 'Dec 2026', text: 'FusionGrasp is published in the ACRA 2026 proceedings.', href: FUSIONGRASP_PDF },
-  { date: 'Dec 2026', text: 'Released DIY Drone, an open-source indoor drone design tested in simulation.', route: { page: 'thought-lab-article', id: 'diy-drone' } },
-  { date: 'Nov 2026', text: 'Our quadruped paper is under review at the International Journal of Intelligent Robotics and Applications.' },
-  { date: 'Mar 2026', text: 'Released the Lazy Coulomb Planner as a ROS 2 Nav2 plugin.', route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' } },
+  { date: 'Dec 2026', text: 'FusionGrasp published at ACRA 2026', href: FUSIONGRASP_PDF },
+  { date: 'Dec 2026', text: 'DIY Drone released as open source', route: { page: 'thought-lab-article', id: 'diy-drone' } },
+  { date: 'Nov 2026', text: 'Quadruped paper under review at IJIRA' },
+  { date: 'Mar 2026', text: 'Lazy Coulomb Planner released as a ROS 2 Nav2 plugin', route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' } },
 ];
 
 /*
@@ -598,8 +597,8 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
     id: 'p4',
     title: 'FusionGrasp: A Modular Framework for Integrating Heterogeneous 6D Grasp Planners for Multimodal Cluttered Sorting',
-    abstract: 'Cluttered waste sorting involves an open-ended mix of heterogeneous contaminants with diverse physical properties, requiring complementary grasping capabilities. Multimodal grasping addresses this diversity by integrating complementary grasping modalities; however, independently trained grasp planners produce confidence scores with different numerical scales and grasp-quality representations, making direct cross-modal comparison unreliable. This paper presents FusionGrasp, a modular framework for integrating independently trained 6D grasp planners for multimodal cluttered sorting without retraining or labelled grasp outcomes. A post-training quantile-based confidence harmonisation layer is introduced to compare grasp candidates according to their relative standing within planner-specific confidence distributions while preserving their original rankings. Real-world 6D grasping experiments achieved an overall grasp success rate of 74.53%, exceeding both constituent single-modality baselines and demonstrating the effectiveness of FusionGrasp for integrating complementary grasping modalities in cluttered waste sorting.',
-    image: `${import.meta.env.BASE_URL}research_papers/FusionGrasp_paper.webp`,
+    abstract: 'Cluttered waste sorting involves an open-ended mix of heterogeneous contaminants with diverse physical properties, requiring complementary grasping capabilities. Multimodal grasping addresses this diversity by integrating complementary grasping modalities; however, independently trained grasp planners produce confidence scores with different numerical scales and grasp-quality representations, making direct cross-modal comparison unreliable. This paper presents FusionGrasp, a modular framework for integrating independently trained 6D grasp planners for multimodal cluttered sorting without retraining or labelled grasp outcomes. A post-training quantile-based confidence harmonisation layer is introduced to compare grasp candidates according to their relative standing within planner-specific confidence distributions while preserving their original rankings. Real-world 6D grasping experiments achieved an overall grasp success rate of 81.90%, exceeding both constituent single-modality baselines and demonstrating the effectiveness of FusionGrasp for integrating complementary grasping modalities in cluttered waste sorting.',
+    image: `${import.meta.env.BASE_URL}research_papers/fusiongrasp_figure.webp`,
     link: FUSIONGRASP_PDF,
     publisher: 'Australasian Conference on Robotics and Automation (ACRA)',
     venue: 'ACRA',
@@ -609,15 +608,16 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     summary: {
       problem: 'Grasp planners trained on different sensing modalities score grasps on scales that cannot be compared.',
       built: 'A quantile-based harmonisation layer that fuses 6D grasp planners without retraining or labelled data.',
-      result: '74.53% grasp success on a real UR10, higher than either single-modality baseline.'
+      result: '81.90% grasp success on a real UR10, higher than either single-modality baseline.'
     },
+    highlight: { value: '81.90%', label: 'grasp success on a real UR10 arm, over 20 percentage points above parallel or suction grasping alone' },
     tags: ['Multimodal Grasping', '6D Grasp Planning', 'Waste Sorting']
   },
   {
     id: 'p1',
     title: 'Design and Development of a Five-Bar Parallel-Leg Quadruped Robot for Inspection in Structured Human-Inaccessible Environments',
     abstract: 'Quadruped robot platforms are attractive for inspection in human-inaccessible environments, but many focus on complex and dynamic locomotion with control rather than simple and reliable operation in structured environments. The aim of this study is to understand whether such a quadruped robot can be used as a practical inspection platform that can offer computationally efficient control and stable locomotion on flat terrains. To accomplish this goal, a 2.6 kg quadruped with five-bar parallel legs was designed, structurally verified by finite element analysis, and built from low-cost components (approximately US$600 in total). A closed-form, non-iterative inverse kinematics solution based on circle-circle intersection was implemented on the onboard computer. Ten foot trajectories were compared using an IMU-based stability score; the trajectories differed significantly (one-way ANOVA, p = 0.03), with Types 1, 3 and 8 forming the most stable group. Experimental testing showed that the robot could reach a linear velocity of about 20 cm/s and a rotational velocity of about 30°/s on flat ground, with joint targets computed in real time. The results indicate that the proposed parallel-leg quadruped is a feasible low-cost platform for inspection-oriented locomotion in structured, human-inaccessible spaces.',
-    image: `${import.meta.env.BASE_URL}research_papers/Quadruped_Robot.webp`,
+    image: `${import.meta.env.BASE_URL}research_papers/quadruped_figure.webp`,
     link: '#',
     publisher: 'International Journal of Intelligent Robotics and Applications (Springer Nature)',
     venue: 'IJIRA',
@@ -630,13 +630,14 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
       result: 'Walks at ~20 cm/s, turns at ~30°/s, solves IK in real time; foot trajectories differ in stability (ANOVA p = 0.03).',
       limitation: 'Open-loop servos and flat terrain only.'
     },
+    highlight: { value: '20 cm/s', label: 'walking speed, from a 2.6 kg robot that costs about US$600 to build' },
     tags: ['Five-bar parallel mechanism', 'Inverse kinematics', 'Quadruped robot', 'ROS2', 'Trajectory optimization']
   },
   {
     id: 'p2',
     title: 'Prediction of Coronary Artery Disease Using Artificial Neural Network',
     abstract: 'Machine learning techniques offer powerful tools for early prediction and diagnosis of Coronary Artery Disease (CAD), a major cause of global mortality, by analyzing complex medical data to recognize patterns that conventional methods might miss, potentially leading to timely interventions and reduced death rates. The objective of this study is to model an Artificial Neural Network for CAD diagnosis, achieving an accuracy of roughly 90%. The Synthetic Minority Over-sampling Technique was employed to address the problem of data imbalance. Leveraging the expertise of a cardiologist, we tuned the feature search to include key clinical characteristics only, such as basic demographics, clinical history, and diagnostic test results. This approach made the interpretations more feasible, and at the same time, improved the predictive efficiency of the model. Optimized tuning of the hyper parameters was done while designing the Artificial Neural Network and the use of dropout layers as an anti- over-fitting technique and batch normalization technique for stabilizing the training phase. To support the created model cross validation at a lower level named stratified k-fold cross validation was done. The model was accurate and reliable compared to conventional machine learning methods. Moreover, it was beneficial to combine clinical knowledge in qualitative feature reduction with the presented technical approach because it led to a more clinically pertinent and accurate model.',
-    image: `${import.meta.env.BASE_URL}research_papers/CAD_Diagnosis.webp`,
+    image: `${import.meta.env.BASE_URL}projects/ID4/CAD_cover.webp`,
     link: 'https://doi.org/10.64701/irc2024/345/8770',
     publisher: 'KDU 17th International Research Conference, oral presentation',
     venue: 'KDU IRC',
@@ -654,7 +655,7 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
     id: 'p3',
     title: 'Development of an Automated Clothesline System',
     abstract: 'This presents the design, fabrication, and integration of various sensors and actuators to solve the problem of drying clothes outside. This design mainly aimed to overcome challenges related to unexpected rain, getting clothes in when it’s dark, and remote controlling capabilities. Traditionally, the method of drying clothes outdoors requires manpower, to put the clothes and to get them in. This causes various inconveniences to people. The proposed system addresses many of those concerns and gives positive feedback. By detecting the change in weather and darkness, this system will automatically shelter the clothes in a sheltered area ensuring the clothes are dry and undamaged. In addition, this system possesses the ability to control remotely and manually making it user-friendly. Additionally, this will help positively with domestic chores and demonstrate the advantages of using technology to overcome day-to-day activities. Further, this paper explains the detailed methodology, conceptual designs, and results.',
-    image: `${import.meta.env.BASE_URL}research_papers/Automated_Clothesline.webp`,
+    image: `${import.meta.env.BASE_URL}projects/ID5/clothesline_photo.webp`,
     link: 'https://ir.kdu.ac.lk/handle/345/7491',
     publisher: 'KDU 16th International Research Conference, poster presentation',
     venue: 'KDU IRC',

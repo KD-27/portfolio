@@ -8,7 +8,6 @@ import EmailLink from './EmailLink';
 const LINK = 'font-medium text-ink underline decoration-rule decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent';
 
 const PROFILES = [
-  { label: 'Google Scholar', href: SOCIAL_LINKS.scholar },
   { label: 'GitHub', href: SOCIAL_LINKS.github },
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
 ];
