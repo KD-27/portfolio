@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { HERO_DATA, SOCIAL_LINKS } from '../constants';
-import { CONTAINER } from '../utils/layout';
+import { CONTAINER, SECTION_TITLE } from '../utils/layout';
 import CopyEmail from './CopyEmail';
 
 const LINKS = [
@@ -9,13 +9,14 @@ const LINKS = [
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
 ];
 
-const Contact: React.FC = () => (
-  <footer id="contact" className="border-t border-rule bg-wash">
+// `plain` drops the tint on the home page, where the section above already has it
+const Contact: React.FC<{ plain?: boolean }> = ({ plain }) => (
+  <footer id="contact" className={`border-t border-rule ${plain ? '' : 'bg-wash'}`}>
     <div className={`${CONTAINER} py-12 md:py-16`}>
-      <div className="grid gap-6 md:grid-cols-[180px_1fr] md:gap-12">
-        <p className="font-serif text-2xl leading-tight tracking-tight text-ink">Contact</p>
+      <div className="grid gap-6 md:grid-cols-[210px_1fr] md:gap-10">
+        <p className={SECTION_TITLE}>Contact</p>
         <div>
-          <h2 className="max-w-2xl font-serif text-3xl leading-tight tracking-tight text-ink md:text-4xl">
+          <h2 className="max-w-2xl font-serif text-2xl leading-tight tracking-tight text-ink md:text-3xl">
             {HERO_DATA.seeking}
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">

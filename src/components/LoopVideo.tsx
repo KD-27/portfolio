@@ -34,7 +34,7 @@ export const LoopVideo: React.FC<{ file: string }> = ({ file }) => {
       preload="none"
       aria-hidden="true"
       tabIndex={-1}
-      className="aspect-[16/10] w-full rounded-sm bg-wash object-cover"
+      className="aspect-[16/10] w-full rounded-sm bg-wash object-cover outline outline-1 -outline-offset-1 outline-ink/10"
     />
   );
 };

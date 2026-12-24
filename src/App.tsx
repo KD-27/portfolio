@@ -130,7 +130,7 @@ const App: React.FC = () => {
               <Intro onOpen={openRoute} />
               {SECTION_ORDER.map((id) => <React.Fragment key={id}>{homeSections[id]}</React.Fragment>)}
             </main>
-            <Contact />
+            <Contact plain />
           </>
         );
     }
