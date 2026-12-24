@@ -16,7 +16,7 @@
  * Changes here only go live after running `npm run deploy`.
  */
 
-import type { NewsItem, OpeningClip, SelectedWork, Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
+import type { OpeningClip, SelectedWork, Project, SkillCategory, ProcessStep, ResearchPaper, Achievement, ThoughtLabData } from './types';
 import { IS_INDUSTRY } from './audience';
 
 // =========================================
@@ -57,36 +57,6 @@ export const HERO_DATA = IS_INDUSTRY ? { ...PHD_HERO, ...INDUSTRY_HERO } : PHD_H
 export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
-
-// The newspaper under the intro. The first item is the lead story, with a photo; the rest are
-// short, newest first. Three fill the column, so drop the oldest when adding one. Keep the photo
-// to something the page doesn't show anywhere else.
-export const NEWS: NewsItem[] = [
-  {
-    date: 'December 2026',
-    headline: 'Our waste-sorting paper is out',
-    text: 'FusionGrasp is in the ACRA 2026 proceedings. A robot arm looks at a pile of rubbish and works out, item by item, whether to grip or to use suction. These are the things it had to pick up.',
-    photo: { src: `${import.meta.env.BASE_URL}home/news-objects.webp`, caption: 'Test objects, from Figure 3 of the paper' },
-    href: FUSIONGRASP_PDF,
-  },
-  {
-    date: 'December 2026',
-    headline: 'DIY Drone is free to copy',
-    text: 'The frame, the circuit boards and the code are all online. So far it has only flown in simulation.',
-    route: { page: 'thought-lab-article', id: 'diy-drone' },
-  },
-  {
-    date: 'November 2026',
-    headline: 'The quadruped paper is with the reviewers',
-    text: 'It went to the International Journal of Intelligent Robotics and Applications. Now we wait.',
-  },
-  {
-    date: 'March 2026',
-    headline: 'My path planner is now a Nav2 plugin',
-    text: 'The Lazy Coulomb Planner is open source, in C++ for ROS 2.',
-    route: { page: 'thought-lab-article', id: 'lazy-coulomb-planner' },
-  },
-];
 
 // The three silent loops on the first screen: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.

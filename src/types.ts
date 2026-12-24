@@ -1,16 +1,5 @@
 import type { Route } from './utils/routes';
 
-/** One line in the dated list under the intro; links to a page on this site or elsewhere */
-export interface NewsItem {
-  date: string;
-  headline: string;
-  text: string;
-  /** Only the lead story, the first item, shows one */
-  photo?: { src: string; caption: string };
-  route?: Route;
-  href?: string;
-}
-
 /** A silent loop on the first screen */
 export interface OpeningClip {
   route: Route;

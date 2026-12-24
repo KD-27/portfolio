@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import Header from './components/Header';
 import Intro from './components/Intro';
-import News from './components/News';
 import Research from './components/Research';
 import ThoughtLab from './components/ThoughtLab';
 import Experience from './components/Experience';
@@ -129,7 +128,6 @@ const App: React.FC = () => {
           <>
             <main>
               <Intro onOpen={openRoute} />
-              <News onOpen={openRoute} />
               {SECTION_ORDER.map((id) => <React.Fragment key={id}>{homeSections[id]}</React.Fragment>)}
             </main>
             <Contact />
