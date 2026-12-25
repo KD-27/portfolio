@@ -97,8 +97,6 @@ const Details: React.FC<{ paper: ResearchPaper; open: boolean; full?: boolean; c
   </div>
 );
 
-const FIGURE = 'w-full rounded-sm border border-rule bg-white object-cover';
-
 const underReview = RESEARCH_PAPERS.filter((p) => isUnderReview(p.date)).length;
 const accepted = RESEARCH_PAPERS.filter((p) => isAccepted(p.date)).length;
 const COUNTS = ([
@@ -112,8 +110,8 @@ const COUNTS = ([
 
 const [LEAD, ...OTHERS] = RESEARCH_PAPERS;
 
-// The latest paper leads, with a large figure and its headline result. The others share a row of
-// columns below it. One summary is open at a time.
+// The latest paper leads, with its figure and headline result, on the same grid and in the same sizes
+// as the selected work below. The others are text only, in three columns. One summary is open at a time.
 const Research: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(null);
   const linksFor = (paper: ResearchPaper) => ({
@@ -125,37 +123,33 @@ const Research: React.FC = () => {
   return (
     <Section id="research" title="Publications" action={COUNTS} wide>
       <article>
-        <div className="grid gap-5 sm:grid-cols-[5fr_7fr] sm:gap-8">
-          <img src={LEAD.image} alt="" loading="lazy" className={`aspect-[4/3] ${FIGURE}`} />
-          <div className="min-w-0">
-            <h3 className="font-serif text-2xl leading-snug text-ink"><Title paper={LEAD} /></h3>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+          <img src={LEAD.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-sm bg-white object-cover outline outline-1 -outline-offset-1 outline-ink/10" />
+          <div className="min-w-0 lg:col-span-3">
+            <h3 className="font-serif text-xl leading-snug text-ink"><Title paper={LEAD} /></h3>
             <Authors authors={LEAD.authors} />
             <Venue paper={LEAD} />
             {LEAD.highlight && (
-              <p className="mt-4 flex items-center gap-3 border-l-2 border-accent pl-3 text-sm leading-snug text-muted">
-                <span className="flex-shrink-0 font-serif text-3xl leading-none text-accent">{LEAD.highlight.value}</span>
-                {LEAD.highlight.label}
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                <strong className="font-semibold text-accent">{LEAD.highlight.value}</strong> {LEAD.highlight.label}.
               </p>
             )}
-            <p className="mt-4 text-sm text-ink">{LEAD.contribution}</p>
+            <p className="mt-1 text-sm text-ink">{LEAD.contribution}</p>
             <PaperLinks {...linksFor(LEAD)} />
           </div>
         </div>
         <Details paper={LEAD} open={openId === LEAD.id} className="mt-6" />
       </article>
 
-      <div className="mt-8 grid gap-x-7 gap-y-8 border-t border-rule pt-7 sm:grid-cols-3">
+      <div className="mt-7 grid gap-x-6 gap-y-6 border-t border-rule pt-6 sm:grid-cols-3">
         {OTHERS.map((paper) => (
           <React.Fragment key={paper.id}>
-            <article className="grid min-w-0 grid-cols-[7rem_1fr] content-start gap-4 sm:block">
-              <img src={paper.image} alt="" loading="lazy" className={`aspect-[4/3] max-sm:object-contain sm:aspect-[5/2] ${FIGURE}`} />
-              <div>
-                <h3 className="font-serif text-[17px] leading-snug text-ink sm:mt-3"><Title paper={paper} /></h3>
-                <p className="mt-1 text-sm text-muted">
-                  {paper.contribution.split(':')[0]}, {paper.venue} <Status date={paper.date} />
-                </p>
-                <PaperLinks {...linksFor(paper)} />
-              </div>
+            <article className="min-w-0">
+              <h3 className="font-serif text-[17px] leading-snug text-ink"><Title paper={paper} /></h3>
+              <p className="mt-1 text-sm text-muted">
+                {paper.contribution.split(':')[0]}, {paper.venue} <Status date={paper.date} />
+              </p>
+              <PaperLinks {...linksFor(paper)} />
             </article>
             {/* On a phone it opens under its own paper; beside the columns it takes the full width below */}
             <Details paper={paper} open={openId === paper.id} full className="sm:order-last sm:col-span-3" />
