@@ -6,7 +6,7 @@ import PageLink from './PageLink';
 
 // Short silent loops of real work, so the first screen shows robots and not only words
 const Clips: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
-  <div className="mt-8 md:mt-[50px]">
+  <div className="mt-8 md:mt-11">
     {/* Phones and tablets swipe through the clips; from lg up they share one row, as wide as the text and photo above */}
     <ul className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 md:-mx-8 md:scroll-px-8 md:px-8 lg:mx-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-3 lg:overflow-visible lg:px-0">
       {OPENING_CLIPS.map((clip) => (
