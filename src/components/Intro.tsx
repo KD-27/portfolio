@@ -35,14 +35,19 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
 
         <p className="mt-4 font-serif text-[1.35rem] leading-snug text-ink md:text-2xl">{HERO_DATA.tagline}</p>
 
-        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
-          {RECORD.map(({ value, label }) => (
-            <li key={label} className="marker flex items-baseline gap-2">
-              <span className="font-serif text-2xl font-medium leading-tight text-ink">{value}</span>
-              <span className="text-sm font-medium text-ink">{label}</span>
-            </li>
-          ))}
-        </ul>
+        {/* One swipe of the marker across the whole record (one per line where it wraps) */}
+        <p className="mt-3 font-serif text-2xl leading-8 text-ink">
+          <span className="marker !px-3 !py-0.5">
+            {RECORD.map(({ value, label }, i) => (
+              <React.Fragment key={label}>
+                {i > 0 && <span className="mx-2.5 font-sans text-sm" aria-hidden="true">·</span>}{' '}
+                <span className="whitespace-nowrap font-medium">
+                  {value} <span className="font-sans text-sm">{label}</span>
+                </span>
+              </React.Fragment>
+            ))}
+          </span>
+        </p>
 
         <div className="mt-3 max-w-2xl space-y-2 text-[15px] leading-relaxed text-muted md:text-base">
           <p>{HERO_DATA.about}</p>
