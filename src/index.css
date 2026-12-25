@@ -39,6 +39,10 @@
   }
 }
 
+:root {
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath fill='%23b4f29a' d='M3 6C30 3 70 6 110 4S175 2 197 5L199 11 197 15 199 20 196 27C160 24 120 28 80 26S25 29 2 25L4 20 1 15 3 11Z'/%3E%3C/svg%3E");
+}
+
 /* Same tokens, re-inked for night reading */
 [data-theme=dark] {
   --color-paper: #121214;
@@ -55,6 +59,7 @@
   --color-ok-soft: #0f2a21;
   --color-warn: #fbbf24;
   --color-warn-soft: #2d2410;
+  --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath fill='%232b6a34' d='M3 6C30 3 70 6 110 4S175 2 197 5L199 11 197 15 199 20 196 27C160 24 120 28 80 26S25 29 2 25L4 20 1 15 3 11Z'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -62,6 +67,15 @@
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+}
+
+/* A swipe of highlighter behind the text, with uneven edges like a real pen. Text that wraps gets
+   one swipe per line. */
+@utility marker {
+  padding: 0.05rem 0.4rem 0.1rem;
+  background: var(--marker) center / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 html {

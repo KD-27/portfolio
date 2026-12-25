@@ -133,7 +133,7 @@ const Research: React.FC = () => {
             <Venue paper={LEAD} />
             {LEAD.highlight && (
               <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                <strong className="font-semibold text-accent">{LEAD.highlight.value}</strong> {LEAD.highlight.label}.
+                <strong className="marker font-semibold text-ink">{LEAD.highlight.value}</strong> {LEAD.highlight.label}.
               </p>
             )}
             <p className="mt-1 text-sm text-ink">{LEAD.contribution}</p>
