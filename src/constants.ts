@@ -61,7 +61,7 @@ const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_pro
 // The silent loops on the first screen, side by side in one row (phones swipe). Files: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
 export const OPENING_CLIPS: OpeningClip[] = [
-  { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a walking quadruped I led, with my own kinematics and circuit boards' },
+  { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a quadruped I led: my kinematics and circuit boards' },
   { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
   { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
   { route: { page: 'thought-lab-article', id: 'table-tennis-bots' }, file: 'tennis', caption: 'Table tennis bots under attack, in simulation' },
@@ -79,8 +79,8 @@ export const SELECTED_WORK: SelectedWork[] = [
     title: 'Lazy Coulomb Planner',
     status: 'Released',
     year: '2026',
-    description: 'A path planner that starts from the straight line to the goal and corrects it only where it hits an obstacle. Open-source ROS 2 Nav2 plugin in C++.',
-    part: 'Solo project, tested on a 1.8 m-tall mobile robot.',
+    description: 'Corrects a straight path only where it hits an obstacle.',
+    part: 'ROS 2 Nav2 plugin in C++.',
     image: `${import.meta.env.BASE_URL}home/lcp.svg`,
   },
   {
@@ -88,8 +88,8 @@ export const SELECTED_WORK: SelectedWork[] = [
     title: 'Smart Relief Robot',
     status: 'Built',
     year: '2026',
-    description: 'Dodges obstacles, picks up a cube and follows 12.8 m of broken line to deliver it, with nobody driving.',
-    part: 'My own design, wiring and firmware. It completed the full 4 m × 4 m arena.',
+    description: 'Picks up a cube and follows 12.8 m of broken line, with nobody driving.',
+    part: 'My own design and firmware.',
     image: `${import.meta.env.BASE_URL}home/relief.webp`,
     clip: 'relief',
   },
@@ -97,8 +97,8 @@ export const SELECTED_WORK: SelectedWork[] = [
     route: { page: 'project', id: 'rick-and-roll' },
     title: 'Rick and Roll',
     status: 'Built',
-    description: 'Sweeps blocks off a table with a spinning hammer, without driving off the edge.',
-    part: 'Won first place in the KDU Sweep the Table contest.',
+    description: 'Sweeps blocks off a table with a spinning hammer.',
+    part: 'First place, KDU Sweep the Table.',
     image: `${import.meta.env.BASE_URL}home/rick.webp`,
     clip: 'rick',
   },
@@ -107,8 +107,8 @@ export const SELECTED_WORK: SelectedWork[] = [
     title: 'Seven-IMU Gait Monitor',
     status: 'Built',
     year: '2026',
-    description: 'Seven sensors strapped to my legs and back learn how I normally walk, then flag what changed and when.',
-    part: 'On a test walk it found the stiff knee without being told.',
+    description: 'Learns how I normally walk, then flags what changed and when.',
+    part: 'Spotted a stiff knee in testing.',
     image: `${import.meta.env.BASE_URL}thought_lab/gait_imu/kit.webp`,
   },
 ];

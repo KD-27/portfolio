@@ -15,7 +15,7 @@ const PROFILES = [
 // The first screen answers "who is this?": name, what I do, where I'm heading, and the robots moving
 const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
   <section id="about" className={`${CONTAINER} pt-8 pb-10 md:pt-12 md:pb-12`}>
-    <div className="md:grid md:grid-cols-[1fr_210px] md:gap-16">
+    <div className="md:grid md:grid-cols-[1fr_210px] md:gap-10 lg:grid-cols-[1fr_290px] lg:gap-12">
       <div>
         <div className="flex items-center gap-4 md:block">
           <img
@@ -53,11 +53,14 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
         </div>
       </div>
 
-      <img
-        src={PHOTO}
-        alt={`Portrait of ${HERO_DATA.name}`}
-        className="mt-2 hidden aspect-[4/5] w-full self-start rounded-sm object-cover md:block"
-      />
+      {/* From lg up the photo is exactly as tall as the text beside it, so neither leaves a gap */}
+      <div className="relative mt-2 hidden md:block">
+        <img
+          src={PHOTO}
+          alt={`Portrait of ${HERO_DATA.name}`}
+          className="aspect-[4/5] w-full rounded-sm object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+        />
+      </div>
     </div>
 
     <Clips onOpen={onOpen} />
