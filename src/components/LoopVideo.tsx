@@ -5,7 +5,7 @@ import { toggleClips, useClipsPlaying } from '../utils/clips';
 const HOME = `${import.meta.env.BASE_URL}home/`;
 
 // A short silent loop from public/home. It only loads and plays while it is on screen.
-export const LoopVideo: React.FC<{ file: string; className?: string }> = ({ file, className = '' }) => {
+export const LoopVideo: React.FC<{ file: string }> = ({ file }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const playing = useClipsPlaying();
 
@@ -34,7 +34,7 @@ export const LoopVideo: React.FC<{ file: string; className?: string }> = ({ file
       preload="none"
       aria-hidden="true"
       tabIndex={-1}
-      className={`aspect-[16/10] w-full rounded-sm bg-wash object-cover outline outline-1 -outline-offset-1 outline-ink/10 ${className}`}
+      className="aspect-[16/10] w-full rounded-sm bg-wash object-cover outline outline-1 -outline-offset-1 outline-ink/10"
     />
   );
 };
