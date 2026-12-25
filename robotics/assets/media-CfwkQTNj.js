@@ -1,0 +1,1 @@
+const o=[".mp4",".webm",".ogg",".mov"],s=e=>e.includes("youtube.com")||e.includes("youtu.be"),u=e=>s(e)||o.some(t=>e.toLowerCase().includes(t)),c=e=>e.includes("watch?v=")?e.replace("watch?v=","embed/"):e.includes("youtu.be/")?`https://www.youtube.com/embed/${e.split("youtu.be/")[1]}`:e;export{s as a,c as g,u as i};
