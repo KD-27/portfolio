@@ -35,11 +35,11 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
 
         <p className="mt-4 font-serif text-[1.35rem] leading-snug text-ink md:text-2xl">{HERO_DATA.tagline}</p>
 
-        <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-1">
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
           {RECORD.map(({ value, label }) => (
-            <li key={label} className="flex items-baseline gap-2">
-              <span className="font-serif text-2xl leading-tight text-accent">{value}</span>
-              <span className="text-sm text-ink">{label}</span>
+            <li key={label} className="marker flex items-baseline gap-2">
+              <span className="font-serif text-2xl font-medium leading-tight text-ink">{value}</span>
+              <span className="text-sm font-medium text-ink">{label}</span>
             </li>
           ))}
         </ul>
@@ -47,7 +47,7 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
         <div className="mt-3 max-w-2xl space-y-2 text-[15px] leading-relaxed text-muted md:text-base">
           <p>{HERO_DATA.about}</p>
           <p>
-            {HERO_DATA.focus} <strong className="font-medium text-accent">{HERO_DATA.seeking}</strong>
+            {HERO_DATA.focus} <strong className="marker font-medium text-ink">{HERO_DATA.seeking}</strong>
           </p>
         </div>
 
