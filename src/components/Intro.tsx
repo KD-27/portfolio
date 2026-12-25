@@ -14,7 +14,7 @@ const PROFILES = [
 
 // The first screen answers "who is this?": name, what I do, where I'm heading, and the robots moving
 const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
-  <section id="about" className={`${CONTAINER} pt-8 pb-10 md:pt-9 md:pb-12`}>
+  <section id="about" className={`${CONTAINER} pt-8 pb-10 md:pt-12 md:pb-12`}>
     <div className="md:grid md:grid-cols-[1fr_210px] md:gap-16">
       <div>
         <div className="flex items-center gap-4 md:block">
@@ -33,7 +33,7 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
           </div>
         </div>
 
-        <p className="mt-4 font-serif text-[1.35rem] leading-snug text-ink md:text-2xl">{HERO_DATA.tagline}</p>
+        <p className="mt-4 md:mt-5 font-serif text-[1.35rem] leading-snug text-ink md:text-2xl">{HERO_DATA.tagline}</p>
 
         <div className="mt-3 max-w-2xl space-y-2.5 text-[15px] leading-relaxed text-muted md:text-base">
           <p>{HERO_DATA.about}</p>
@@ -42,7 +42,7 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-sm">
+        <div className="mt-5 md:mt-6 flex flex-wrap gap-x-5 gap-y-2.5 text-sm">
           <a href={SOCIAL_LINKS.resume} download className={LINK}>CV</a>
           {PROFILES.map((link) => (
             <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className={LINK}>
