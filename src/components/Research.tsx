@@ -111,7 +111,8 @@ const COUNTS = ([
 const [LEAD, ...OTHERS] = RESEARCH_PAPERS;
 
 // The latest paper leads, with its figure and headline result, on the same grid and in the same sizes
-// as the selected work below. The others are text only, in three columns. One summary is open at a time.
+// as the selected work below. The others get their own heading and a box each, so
+// they don't read as part of the lead paper. One summary is open at a time.
 const Research: React.FC = () => {
   const [openId, setOpenId] = useState<string | null>(null);
   const linksFor = (paper: ResearchPaper) => ({
@@ -122,11 +123,12 @@ const Research: React.FC = () => {
 
   return (
     <Section id="research" title="Publications" action={COUNTS} wide>
+      <h3 className="mb-4 text-[15px] font-medium text-ink">Featured paper</h3>
       <article>
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           <img src={LEAD.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-sm bg-white object-cover outline outline-1 -outline-offset-1 outline-ink/10" />
           <div className="min-w-0 lg:col-span-3">
-            <h3 className="font-serif text-xl leading-snug text-ink"><Title paper={LEAD} /></h3>
+            <h4 className="font-serif text-xl leading-snug text-ink"><Title paper={LEAD} /></h4>
             <Authors authors={LEAD.authors} />
             <Venue paper={LEAD} />
             {LEAD.highlight && (
@@ -141,12 +143,13 @@ const Research: React.FC = () => {
         <Details paper={LEAD} open={openId === LEAD.id} className="mt-6" />
       </article>
 
-      <div className="mt-7 grid gap-x-6 gap-y-6 border-t border-rule pt-6 sm:grid-cols-3">
+      <h3 className="mb-4 mt-8 text-[15px] font-medium text-ink">More papers</h3>
+      <div className="grid gap-4 sm:grid-cols-3">
         {OTHERS.map((paper) => (
           <React.Fragment key={paper.id}>
-            <article className="min-w-0">
-              <h3 className="font-serif text-[17px] leading-snug text-ink"><Title paper={paper} /></h3>
-              <p className="mt-1 text-sm text-muted">
+            <article className="flex min-w-0 flex-col rounded-sm border border-rule bg-paper p-4">
+              <h4 className="font-serif text-[17px] leading-snug text-ink"><Title paper={paper} /></h4>
+              <p className="mb-auto mt-1 text-sm text-muted">
                 {paper.contribution.split(':')[0]}, {paper.venue} <Status date={paper.date} />
               </p>
               <PaperLinks {...linksFor(paper)} />
