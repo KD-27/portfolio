@@ -58,8 +58,7 @@ export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
 
-// The silent loops on the first screen. With five, the first one is large and the other four sit beside
-// it; with four they form one row. Files: public/home/<file>.mp4, with <file>.webp as its still
+// The silent loops on the first screen, side by side in one row (phones swipe). Files: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
 export const OPENING_CLIPS: OpeningClip[] = [
   { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a walking quadruped I led, with my own kinematics and circuit boards' },
