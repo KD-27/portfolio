@@ -58,14 +58,15 @@ export const PHOTO = `${import.meta.env.BASE_URL}my_pic.webp`;
 
 const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap154s2.pdf';
 
-// The silent loops on the first screen, four in a row. With a fifth, the first one turns large and
-// the other four sit beside it. Files: public/home/<file>.mp4, with <file>.webp as its still
+// The silent loops on the first screen. With five, the first one is large and the other four sit beside
+// it; with four they form one row. Files: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
 export const OPENING_CLIPS: OpeningClip[] = [
   { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a walking quadruped I led, with my own kinematics and circuit boards' },
   { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
   { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
   { route: { page: 'thought-lab-article', id: 'table-tennis-bots' }, file: 'tennis', caption: 'Table tennis bots under attack, in simulation' },
+  { route: { page: 'thought-lab-article', id: 'daredevil-bot' }, file: 'daredevil', caption: 'Daredevil Bot doing its own stunt show, in simulation' },
 ];
 
 /*
@@ -1084,6 +1085,94 @@ export const THOUGHT_LAB_DATA: ThoughtLabData = {
             'LinkedIn Post: https://www.linkedin.com/feed/update/urn:li:activity:7442531996205109250/'
           ]
         },
+      ]
+    },
+
+    // =====================================================================
+    // Daredevil Bot - simulated two-legged wheeled robot that does a stunt show
+    // =====================================================================
+    {
+      id: 'daredevil-bot',
+      title: 'Daredevil Bot',
+      subtitle: 'A simulated two-legged robot with wheels for feet that does a whole stunt show by itself, backflip included',
+      icon: 'Bot',
+      category: 'project',
+      coverImage: `${import.meta.env.BASE_URL}thought_lab/daredevil_bot/cover.webp`,
+      liveLink: { href: 'https://github.com/KD-27/daredevil-bot', label: 'View on GitHub' },
+      introduction: "Can a robot that falls over if it stops balancing do a stunt show? This one has two legs, a wheel on the end of each, and six motors in total. It dances, takes a ramp on one leg, jumps onto a 45 cm step, backflips off it, and leans through bends like a dirt bike. Nobody steers it.",
+      tags: ['MuJoCo', 'Python', 'LQR', 'Legged Robots', 'Wheeled Balancing', 'Simulation', 'Blender', 'Claude'],
+      status: 'published',
+      publishedDate: 'December 2026',
+      readTime: '4 min read',
+      contentBlocks: [
+        { type: 'callout', variant: 'info', content: 'This is a simulation project. Everything was designed and tested in simulation, and no robot has been built.' },
+        { type: 'text', content: 'I built it with Claude (Opus 5.6) as a collaborator. The physics runs in MuJoCo. The videos here show one complete simulated show drawn again in Blender: every move comes from the simulation, and the scenery is only decoration.' },
+
+        { type: 'heading', content: 'The show', level: 2 },
+        {
+          type: 'timeline',
+          entries: [
+            {
+              label: 'ACT 1',
+              title: 'Balance and tricks',
+              detail: 'It takes two shoves, then hops, dances, spins and sways. The tricks and their order change from show to show.',
+              stat: { value: '20 of 20', label: 'full shows finished without a crash' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/daredevil_bot/tricks.mp4` }]
+            },
+            {
+              label: 'ACT 2',
+              title: 'One-leg ramp',
+              detail: 'One wheel climbs a 20 cm ramp while the other stays on the ground. One leg folds as the other stretches, so the body stays level.',
+              stat: { value: '0.3°', label: 'most the body tilted sideways' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/daredevil_bot/ramp.mp4` }]
+            },
+            {
+              label: 'ACT 3',
+              title: 'Step jump and backflip',
+              detail: 'It jumps onto a 45 cm step, rides across it and backflips off the far edge, landing on its wheels. The flip is shown in slow motion.',
+              stat: { value: '24 of 24', label: 'landings of each jump, with small random changes to the approach' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/daredevil_bot/flip.mp4` }]
+            },
+            {
+              label: 'ACT 4',
+              title: 'Bends and a banked wall',
+              detail: 'It takes the bends at full speed, both ways, then rides a wall banked at 38°.',
+              stat: { value: '23 km/h', label: 'top speed, leaning up to 45°' },
+              media: [{ type: 'video', src: `${import.meta.env.BASE_URL}thought_lab/daredevil_bot/bends.mp4` }]
+            }
+          ]
+        },
+
+        { type: 'heading', content: 'How it works', level: 2 },
+        { type: 'list', items: [
+          'Balance: the robot is a stick standing on wheels. To speed up, it first leans forwards, then drives to stay under itself. The balance gains come from an LQR controller, worked out for each leg length.',
+          'Ramp: each leg acts as a spring that changes length by itself, and the two work against each other to keep the body level.',
+          'Jumps: it crouches, pushes off, folds its legs and stretches them for the landing. Folding makes it spin faster, and in the air it trims its angle by speeding up or braking its wheels.',
+          'Bends: it leans in until gravity and the turn cancel out. To start a lean it first steers slightly the wrong way, as a motorbike rider does. Until it did that, it kept falling when it switched from one side to the other.'
+        ] },
+
+        { type: 'heading', content: 'Learning the jumps', level: 2 },
+        { type: 'text', content: 'The step jump and the backflip came from practice: the program tried hundreds of versions of each, kept the best and searched again near those. A front flip got 448 tries and never landed, so the show has a backflip.' },
+
+        { type: 'heading', content: 'What breaks it', level: 2 },
+        { type: 'text', content: 'I made the show harder, without telling the robot, until it fell:' },
+        { type: 'list', items: [
+          'A body 10% heavier is fine. At 20%, it falls on the backflip.',
+          'With tyre grip down to 0.9 it finishes. At 0.8, it falls in the bends.',
+          'Motors 10% weaker are enough. At 20% weaker, it does not make it up the step.',
+          'A tilt sensor that is off by about 1° does not stop it.'
+        ] },
+
+        { type: 'heading', content: 'What it leaves out', level: 2 },
+        { type: 'list', items: [
+          'It knows the track in advance and does not see it.',
+          'It feels its tilt, joints and position exactly, with no delay. Real sensors would be harder.',
+          'Motors reach their torque at once and at any speed, and the gears have no play.',
+          'It cannot stand up again after a fall.'
+        ] },
+
+        { type: 'heading', content: 'Try it', level: 2 },
+        { type: 'text', content: 'It runs in Python, and a new show starts each time one ends. The guide, code and full video are on GitHub: https://github.com/KD-27/daredevil-bot' }
       ]
     },
 
