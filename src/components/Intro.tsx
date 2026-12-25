@@ -1,5 +1,5 @@
 import React from 'react';
-import { HERO_DATA, PHOTO, SOCIAL_LINKS } from '../constants';
+import { HERO_DATA, PHOTO, RECORD, SOCIAL_LINKS } from '../constants';
 import { CONTAINER } from '../utils/layout';
 import type { Route } from '../utils/routes';
 import Clips from './Clips';
@@ -12,9 +12,9 @@ const PROFILES = [
   { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
 ];
 
-// The first screen answers "who is this?": name, what I do, where I'm heading, and the robots moving
+// The first screen answers "who is this?": name, what I do, my record, where I'm heading, and the robots moving
 const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
-  <section id="about" className={`${CONTAINER} pt-8 pb-10 md:pt-12 md:pb-12`}>
+  <section id="about" className={`${CONTAINER} pt-8 pb-10 md:pt-9 md:pb-12`}>
     <div className="md:grid md:grid-cols-[1fr_210px] md:gap-10 lg:grid-cols-[1fr_290px] lg:gap-12">
       <div>
         <div className="flex items-center gap-4 md:block">
@@ -33,16 +33,25 @@ const Intro: React.FC<{ onOpen: (route: Route) => void }> = ({ onOpen }) => (
           </div>
         </div>
 
-        <p className="mt-4 md:mt-5 font-serif text-[1.35rem] leading-snug text-ink md:text-2xl">{HERO_DATA.tagline}</p>
+        <p className="mt-4 font-serif text-[1.35rem] leading-snug text-ink md:text-2xl">{HERO_DATA.tagline}</p>
 
-        <div className="mt-3 max-w-2xl space-y-2.5 text-[15px] leading-relaxed text-muted md:text-base">
+        <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-1">
+          {RECORD.map(({ value, label }) => (
+            <li key={label} className="flex items-baseline gap-2">
+              <span className="font-serif text-2xl leading-tight text-accent">{value}</span>
+              <span className="text-sm text-ink">{label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-3 max-w-2xl space-y-2 text-[15px] leading-relaxed text-muted md:text-base">
           <p>{HERO_DATA.about}</p>
           <p>
             {HERO_DATA.focus} <strong className="font-medium text-accent">{HERO_DATA.seeking}</strong>
           </p>
         </div>
 
-        <div className="mt-5 md:mt-6 flex flex-wrap gap-x-5 gap-y-2.5 text-sm">
+        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 text-sm">
           <a href={SOCIAL_LINKS.resume} download className={LINK}>CV</a>
           {PROFILES.map((link) => (
             <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className={LINK}>

@@ -39,7 +39,7 @@ const PHD_HERO = {
   /** Where I'm heading: research interests on the PhD site, working skills on the job site */
   focus: "I want to work on model predictive control and motion planning for robots that move through, and physically interact with, unstructured environments, with perception and state estimation in the loop.",
   /** The ask, shown at the end of the intro and in the contact footer */
-  seeking: "Seeking a fully funded PhD in robotics.",
+  seeking: "Seeking a fully funded PhD in robotics, starting any time.",
   /** Line under the big `seeking` heading in the contact footer */
   contactNote: 'Also open to research collaborations in robotics, automation and embedded systems.'
 };
@@ -60,10 +60,11 @@ const FUSIONGRASP_PDF = 'https://ssl.linklings.net/conferences/acra/acra2026_pro
 
 // The silent loops on the first screen, side by side in one row (phones swipe). Files: public/home/<file>.mp4, with <file>.webp as its still
 // (720 x 450). Each one opens its write-up, so the Thought Lab section below doesn't repeat them.
+// Real robots come before simulated ones.
 export const OPENING_CLIPS: OpeningClip[] = [
   { route: { page: 'project', id: 'elissa' }, file: 'elissa', caption: 'Elissa, a quadruped I led: my kinematics and circuit boards' },
-  { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
   { route: { page: 'project', id: 'mars-rover' }, file: 'rover', caption: 'Rover mapping a lab with LiDAR' },
+  { route: { page: 'thought-lab-article', id: 'diy-drone' }, file: 'drone', caption: 'DIY Drone exploring, in simulation' },
   { route: { page: 'thought-lab-article', id: 'table-tennis-bots' }, file: 'tennis', caption: 'Table tennis bots under attack, in simulation' },
   { route: { page: 'thought-lab-article', id: 'daredevil-bot' }, file: 'daredevil', caption: 'Daredevil Bot doing its own stunt show, in simulation' },
 ];
@@ -668,7 +669,23 @@ export const RESEARCH_PAPERS: ResearchPaper[] = [
   }
 ];
 
+const papersWith = (test: (status: string) => boolean) =>
+  RESEARCH_PAPERS.filter((p) => test(p.date.toLowerCase())).length;
+
+/** Grades and paper counts, shown under the tagline on the first screen. The counts follow RESEARCH_PAPERS. */
+export const RECORD = [
+  { value: '3.91 / 4.00', label: 'GPA, ranked first in class' },
+  { value: String(papersWith((s) => s !== 'under review' && s !== 'accepted')), label: 'papers published' },
+  { value: String(papersWith((s) => s === 'under review')), label: 'under review' },
+].filter(({ value }) => value !== '0');
+
 export const SKILLS: SkillCategory[] = [
+  {
+    // Same line as in the CV; first because it backs up the research interests
+    title: 'Planning & Control',
+    icon: 'Bot',
+    skills: ['MPC (OSQP)', 'Trajectory Optimisation', 'Inverse Kinematics', 'State Estimation']
+  },
   {
     title: 'Mechanical Design',
     usedIn: ['Elissa 1.0 quadruped', 'Mars rover'],

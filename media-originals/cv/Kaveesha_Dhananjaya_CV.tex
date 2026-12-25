@@ -2,10 +2,9 @@
 %  Gombaragodage Kaveesha Dhananjaya — Curriculum Vitae
 %  Source for public/resume.pdf on the portfolio site. Keep in sync with
 %  RESEARCH_PAPERS and HERO_DATA.interests in src/constants.ts.
-%  Compile with:  pdflatex Kaveesha_Dhananjaya_CV.tex   (run twice)
-%  Only standard TeX Live packages are used.
+%  Compile with:  tectonic Kaveesha_Dhananjaya_CV.tex
 % =====================================================================
-\documentclass[11pt,letterpaper]{article}
+\documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -68,17 +67,18 @@
   {\LARGE\bfseries GOMBARAGODAGE KAVEESHA DHANANJAYA}\\[4pt]
   Colombo, Sri Lanka $\cdot$ +94 74 017 9243 $\cdot$
   \href{mailto:kaveeshadhananjaya2002@gmail.com}{kaveeshadhananjaya2002@gmail.com}\\[2pt]
-  \href{https://kd-27.github.io/portfolio/}{kd-27.github.io/portfolio} $\cdot$
+  \href{https://kd27.dev}{kd27.dev} $\cdot$
   \href{https://github.com/KD-27}{github.com/KD-27}
 \end{center}
 
 % -------------------------- RESEARCH INTERESTS -----------------------
 \section{Research Interests}
 
-Motion planning and model predictive control (MPC) for autonomous robots in
-unstructured environments shared with people. Perception-aware navigation, state
-estimation, and SLAM for aerial, ground, and hybrid platforms. Multi-robot
-coordination.
+Model predictive control (MPC), learning-augmented control and motion planning for
+robots that move through, and physically interact with, unstructured environments.
+State estimation and perception in the loop, using vision, LiDAR and force sensing
+to estimate what cannot be measured directly. Applied across aerial, ground and
+legged platforms.
 
 % ------------------------------ EDUCATION ----------------------------
 \section{Education}
@@ -89,9 +89,9 @@ coordination.
   \item First Class Honours with a cumulative GPA of 3.91 / 4.00, ranked first in
         the cohort. Fourth-year GPA 4.00.
   \item The medium of instruction was English. The program lasted four years.
-  \item Selected coursework included Signals and Systems (A+), Digital Signal Processing
-        (A+), Advanced Control Systems (A+), Non-Linear Control Systems (A+),
-        Intelligent Systems Control (A+), Applied Statistics (A+), Advanced
+  \item Selected coursework included Control Systems Engineering (A+), Advanced
+        Control Systems (A+), Non-Linear Control Systems (A+), Intelligent Systems
+        Control (A+), Signals and Systems (A+), Digital Signal Processing (A+), Applied Statistics (A+), Advanced
         Calculus (A+), Microprocessors and Embedded Systems, Machine Learning,
         Power Electronics, Electrical Machines and Drives, Analog and Digital
         Electronics.
@@ -100,18 +100,14 @@ coordination.
 % ----------------------------- PUBLICATIONS --------------------------
 \section{Publications}
 
-\textit{Under review}
+\textit{Published}
 \begin{cvlist}
-  \item M. Thilakarathna, \textbf{G. K. Dhananjaya}, A. Wijesinghe, M. Vaszilijevics,
+  \item M. Thilakarathna, \textbf{G. K. Dhananjaya}, A. Wijesinghe, M. Vasziljevics,
         E. Hood, and D. Herath, ``FusionGrasp: A
         Modular Framework for Integrating Heterogeneous 6D Grasp Planners for
         Multimodal Cluttered Sorting,'' \textit{Australasian Conference on
-        Robotics and Automation (ACRA)}. Under review.\\
+        Robotics and Automation (ACRA)}, 2026.\\
         \textit{Second author: wrote the paper.}
-\end{cvlist}
-
-\vspace{2pt}\textit{Published}
-\begin{cvlist}
   \item \textbf{G. K. Dhananjaya}, J. A. C. A. Perera, G. R. A. Senarathne,
         J. A. D. I. Priyashan, and B. Hettige, ``Prediction of Coronary Artery
         Disease Using Artificial Neural Network,'' \textit{KDU 17th
@@ -124,6 +120,17 @@ coordination.
         (Poster presentation.)\\
         \textit{Second author: built the sensor and control setup and wrote some
         sections of the paper. Fabrication was done by a co-author.}
+\end{cvlist}
+
+\vspace{2pt}\textit{Under review}
+\begin{cvlist}
+  \item \textbf{G. K. Dhananjaya}, L. Wickramaarachchi, W. Silva, M. Dabare, and
+        I. Naotunna, ``Design and Development of a Five-Bar Parallel-Leg Quadruped
+        Robot for Inspection in Structured Human-Inaccessible Environments,''
+        \textit{International Journal of Intelligent Robotics and Applications}
+        (Springer Nature). Under review.\\
+        \textit{First author: led the project, derived the inverse kinematics, wrote
+        all the firmware and wrote the paper.}
 \end{cvlist}
 
 % -------------------------- RESEARCH EXPERIENCE ----------------------
@@ -175,6 +182,16 @@ coordination.
 \cventry{\textbf{Senior Robotics Engineer}}{Sep 2025 -- Present}
 \cvsub{Hype Insight (Pvt) Ltd, Crows Nest, NSW, Australia. Based at Hype Invention, Colombo 02, Sri Lanka}
 
+\cvblock{Aerial autonomy stack for predictive control, planning and dynamic environments}
+\begin{cvlist}
+  \item Integrated global mapping and planning with MPC and PX4, then validated
+        the stack in multi-level PX4/Gazebo environments.
+  \item Implemented moving-obstacle filtering with vehicle yielding, replanning
+        and 3D routing over simulated crowd regions in PX4/Gazebo.
+  \item Developed frontier-based exploration for autonomous mapping of unknown
+        indoor spaces.
+\end{cvlist}
+
 \cvblock{Autonomous ground platform for perception, planning and hardware}
 \begin{cvlist}
   \item Lead engineer for a four-wheel autonomous robot on an NVIDIA Jetson AGX
@@ -186,16 +203,6 @@ coordination.
         artefacts from SLAM maps.
   \item Designed sheet-metal chassis, large-format FDM structures and composite
         lay-ups for improved finish and stiffness.
-\end{cvlist}
-
-\cvblock{Aerial autonomy stack for predictive control, planning and dynamic environments}
-\begin{cvlist}
-  \item Integrated global mapping and planning with MPC and PX4, then validated
-        the stack in multi-level PX4/Gazebo environments.
-  \item Implemented moving-obstacle filtering with vehicle yielding, replanning
-        and 3D routing over simulated crowd regions in PX4/Gazebo.
-  \item Developed frontier-based exploration for autonomous mapping of unknown
-        indoor spaces.
 \end{cvlist}
 
 \cvblock{Embedded wireless audio system development}
@@ -220,6 +227,7 @@ coordination.
         feasibility for production.
   \item Built prototypes using knife-cutting, punching, laser-cutting and
         heat-press machines.
+  \Needspace{5\baselineskip}
   \item Developed products for external clients through bulk manufacturing
         processes, combining novel materials and evaluating mechanical and
         functional properties against client specifications.
@@ -251,11 +259,14 @@ coordination.
 % --------------------------- TEACHING EXPERIENCE ---------------------
 \section{Teaching Experience}
 
-\cventry{\textbf{STEM Educator}}{2023 -- 2024}
-\cvsub{360 Labs, an early-stage STEM education venture}
+\cventry{\textbf{Tutor, then Head of Operations}}{Dec 2023 -- Dec 2024}
+\cvsub{360 Labs, an early-stage STEM education venture, Colombo}
 \begin{cvlist}
-  \item Designed a hands-on robotics curriculum and ran workshops introducing
-        students to mechatronics and embedded programming.
+  \item Designed a hands-on robotics curriculum and STEM learning kits, and ran
+        workshops in schools introducing students aged 5--20 to mechatronics and
+        embedded programming.
+  \item Promoted to Head of Operations in Sep 2024, running workshops and
+        automation projects for agriculture.
 \end{cvlist}
 
 % --------------------------- TECHNICAL SKILLS ------------------------
@@ -280,6 +291,7 @@ coordination.
 \section{Honors \& Awards}
 
 \cventry{Gold Medal for Best Academic Performance, Mechatronic Engineering, KDU}{2025}
+\cventry{Vice-Chancellor's List, KDU (Years 1, 3 and 4)}{}
 \cventry{1st Place \& Best Design, KDU Mechatronics Systems Design Competition}{2023}
 
 % ------------------- VOLUNTEER & COMMUNITY ENGAGEMENT -----------------
