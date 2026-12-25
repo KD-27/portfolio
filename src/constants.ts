@@ -681,6 +681,12 @@ export const RECORD = [
 
 export const SKILLS: SkillCategory[] = [
   {
+    // Same line as in the CV; first because it backs up the research interests
+    title: 'Planning & Control',
+    icon: 'Bot',
+    skills: ['MPC (OSQP)', 'Trajectory Optimisation', 'Inverse Kinematics', 'State Estimation']
+  },
+  {
     title: 'Mechanical Design',
     usedIn: ['Elissa 1.0 quadruped', 'Mars rover'],
     icon: 'PenTool',
